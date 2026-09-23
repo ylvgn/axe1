@@ -408,10 +408,16 @@ public:
 	using Base::resize;
 	using Base::size;
 
-//TODO: when declare std::initializer_list, but move semantics will be issue, cuz Base only "Base &&" no "This &&"
-	//	Vector() = default;
-	//	Vector(::std::initializer_list<T> ilist) noexcept : Base(ilist) {}
-	//	Vector(This && src) noexcept : Base(AXE_FORWARD(src)) {} // Error
+#if 1 // let compiler gen move semantics code, and if you hava custom ctor or custom ctor impl then use #else version  
+	using Base::Base;
+#else
+	Vector() EA_NOEXCEPT_IF(EA_NOEXCEPT_EXPR(EASTL_VECTOR_DEFAULT_ALLOCATOR)) = default;
+	Vector(::std::initializer_list<T> ilist) noexcept : Base(ilist) {}
+	Vector(This && x)			   noexcept = default;
+	This& operator=(const This& x) noexcept = default;
+	This& operator=(This&& x)				= default;
+	Vector(size_t n, const T& value)		= default;
+#endif
 
 	void appendRange(const Span<const T>& rhs) { Base::insert(end(), rhs.begin(), rhs.end()); }
 	

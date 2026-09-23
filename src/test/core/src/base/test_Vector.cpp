@@ -5,12 +5,7 @@ namespace axe {
 class Test_Vector : public UnitTestBase {
 public:
 	void test_move() {
-		// Vector<int> arr1 = {1, 2, 3, 4, 5}; Not allow atm
-
-		Vector<int> arr1;
-		arr1.resize(5);
-		for (int i = 0; i < arr1.size(); i++)
-			arr1[i] = i;
+		Vector<int> arr1 = {1, 2, 3, 4, 5};
 
 		AXE_TEST_CHECK(arr1.size() > 0);
 
