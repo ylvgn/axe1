@@ -1,11 +1,11 @@
 #if AXE_RENDER_HAS_DX12
 
 #include "Capabilities_DX12.h"
-#include "Device_DX12.h"
+#include "GpuDevice_Dx12.h"
 
 namespace axe {
 
-Capabilities_DX12::Capabilities_DX12(Device_DX12* device) {
+Capabilities_DX12::Capabilities_DX12(GpuDevice_Dx12* device) {
 	auto* d3dFactory = Util::dxgiFactory();
 	{
 		_checkTearing(d3dFactory);

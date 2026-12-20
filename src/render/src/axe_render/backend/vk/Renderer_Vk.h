@@ -14,14 +14,14 @@ public:
 
 	Renderer_Vk(const CreateDesc& desc);
 
-	Device_Vk*		 findDevice(int i) const;
-	Span<Device_Vk*> devices();
+	GpuDevice_Vk*		 findDevice(int i) const;
+	Span<GpuDevice_Vk*> devices();
 	::VkDevice		 vkDevice(int i);
 	
 	AXE_VkPhysicalDeviceList& physicalDeviceList()	{ return _gpuList; }
 	AXE_VkInstance&			  vkInst()				{ return _vkInst; }
 protected:
-	virtual RenderDevice* onCreateRenderDevice(RenderDevice_CreateDesc& desc) final;
+	virtual GpuDevice* onCreateGpuDevice(GpuDevice_CreateDesc& desc) final;
 	AXE_RenderObject_LIST(AXE_RenderSystem_NewObject, Vk, override)
 private:
 	void _createVkInstance();

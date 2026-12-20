@@ -16,7 +16,7 @@ class Capabilities_DX12 : public RenderCapabilities {
 	
 	using Util = DX12Util;
 public:
-	Capabilities_DX12(Device_DX12* device);
+	Capabilities_DX12(GpuDevice_Dx12* device);
 
 	template <class T> AXE_INLINE
 	static void s_checkFeatureSupport(DX12_ID3D12Device* device, D3D12_FEATURE eFeature, T& out) {

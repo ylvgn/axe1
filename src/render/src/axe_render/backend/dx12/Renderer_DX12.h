@@ -17,10 +17,10 @@ public:
 
 	static DX12_ID3D12Device* s_d3dDevice() { auto* t = s_instance(); return t ? t->d3dDevice(0) : nullptr; }
 
-	virtual RenderDevice* onCreateRenderDevice(RenderDevice_CreateDesc& desc) final;
+	virtual GpuDevice* onCreateGpuDevice(GpuDevice_CreateDesc& desc) final;
 
-	Device_DX12*	   findDevice(int i) const;
-	Span<Device_DX12*> devices();
+	GpuDevice_Dx12*	   findDevice(int i) const;
+	Span<GpuDevice_Dx12*> devices();
 
 	DX12_IDXGIFactory* dxgiFactory() { return _dxgiFactory; }
 	DX12_ID3D12Device* d3dDevice(int i = 0);

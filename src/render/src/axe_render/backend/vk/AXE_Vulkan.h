@@ -142,7 +142,7 @@ public:
 	~AXE_VkDevice() noexcept { destroy(); }
 	void destroy();
 	
-	void create(Device_Vk& device);
+	void create(GpuDevice_Vk& device);
 	
 	VkResult waitIdle() { return vkDeviceWaitIdle(_handle); }
 	
@@ -153,7 +153,7 @@ public:
 
 	void uploadToBuffer(AXE_VmaBuffer& dstBuffer, ByteSpan data, VkDeviceSize dstOffset = 0);
 
-	Device_Vk* device() const { return _device; }
+	GpuDevice_Vk* device() const { return _device; }
 	explicit operator bool() const { return _handle != VK_NULL_HANDLE; }
 	
 	template<class OBJ>
@@ -171,7 +171,7 @@ private:
 	
 	::VmaAllocator	_vmaAllocator	= VK_NULL_HANDLE;
 	::VkDevice		_handle 		= VK_NULL_HANDLE;
-	Device_Vk*		_device 		= nullptr;
+	GpuDevice_Vk*		_device 		= nullptr;
 
 	AXE_VkQueueFamilyIndex	_graphQueueFamilyIndex = AXE_VkQueueFamilyIndex::Invalid;
 

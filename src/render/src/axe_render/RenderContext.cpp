@@ -1,5 +1,5 @@
 #include "RenderContext.h"
-#include "RenderDevice.h"
+#include "GpuDevice.h"
 
 namespace axe {
 
@@ -11,7 +11,7 @@ void RenderContext_EventHandler::render(RenderContext* ctx) {
 	onRender(*ctx);
 }
 
-RenderContext::RenderContext(RenderDevice& device, const CreateDesc& desc) noexcept
+RenderContext::RenderContext(GpuDevice& device, const CreateDesc& desc) noexcept
 	: Base(device)
 	, _window(desc.window)
 {

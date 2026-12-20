@@ -19,7 +19,7 @@ namespace axe {
 class RenderContext_Vk : public RenderContext_Vk_Impl {
 	AXE_RTTI_INFO(RenderContext_Vk, RenderContext_Vk_Impl)
 public:
-	RenderContext_Vk(RenderDevice& device, const CreateDesc& desc)
+	RenderContext_Vk(GpuDevice& device, const CreateDesc& desc)
 		: Base(device, desc)
 	{}
 

@@ -1,7 +1,7 @@
 #if AXE_RENDER_HAS_VK
 
 #include "Renderer_Vk.h"
-#include "Device_Vk.h"
+#include "GpuDevice_Vk.h"
 
 namespace axe {
 
@@ -14,8 +14,8 @@ Renderer_Vk::Renderer_Vk(const CreateDesc& desc)
 	_getHardwareAdapterBasicInfo();
 }
 
-Device_Vk* Renderer_Vk::findDevice(int i) const {
-	return static_cast<Device_Vk*>(Base::findDevice(i));
+GpuDevice_Vk* Renderer_Vk::findDevice(int i) const {
+	return static_cast<GpuDevice_Vk*>(Base::findDevice(i));
 }
 
 void Renderer_Vk::_createVkInstance() {
@@ -150,8 +150,8 @@ void Renderer_Vk::_getHardwareAdapterBasicInfo() {
 	}
 }
 
-Span< Device_Vk* > Renderer_Vk::devices() {
-	using DST = Device_Vk*;
+Span< GpuDevice_Vk* > Renderer_Vk::devices() {
+	using DST = GpuDevice_Vk*;
 	return Span<DST>(reinterpret_cast<DST*>(_devices.data()), _devices.size());
 }
 
@@ -160,8 +160,8 @@ Span< Device_Vk* > Renderer_Vk::devices() {
 	return p ? p->vkDevice().handle() : VK_NULL_HANDLE;
 }
 
-RenderDevice* Renderer_Vk::onCreateRenderDevice(RenderDevice_CreateDesc& desc) {
-	return new Device_Vk(desc);
+GpuDevice* Renderer_Vk::onCreateGpuDevice(GpuDevice_CreateDesc& desc) {
+	return new GpuDevice_Vk(desc);
 }
 
 } // namespace axe

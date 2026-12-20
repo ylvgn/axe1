@@ -1,6 +1,6 @@
 #if AXE_RENDER_HAS_DX12
 
-#include "Device_DX12.h"
+#include "GpuDevice_Dx12.h"
 #include "RenderContext_DX12.h"
 #include "Renderer_DX12.h"
 #include "Capabilities_DX12.h"
@@ -9,7 +9,7 @@
 
 namespace axe {
 
-Device_DX12::Device_DX12(CreateDesc& desc)
+GpuDevice_Dx12::GpuDevice_Dx12(CreateDesc& desc)
 	: Base(desc)
 {
 	::HRESULT hr;
@@ -123,7 +123,7 @@ Device_DX12::Device_DX12(CreateDesc& desc)
 #endif
 }
 
-void Device_DX12::onD3D12MessageCallback(::D3D12_MESSAGE_CATEGORY category
+void GpuDevice_Dx12::onD3D12MessageCallback(::D3D12_MESSAGE_CATEGORY category
 									   , ::D3D12_MESSAGE_SEVERITY severity
 									   , ::D3D12_MESSAGE_ID id
 									   , StrView description) {

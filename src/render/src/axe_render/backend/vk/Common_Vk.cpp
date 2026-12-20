@@ -2,7 +2,7 @@
 
 #include "Common_Vk.h"
 #include "Renderer_Vk.h"
-#include "Device_Vk.h"
+#include "GpuDevice_Vk.h"
 
 namespace axe {
 
@@ -26,8 +26,8 @@ Renderer_Vk* VkUtil::renderer() {
 	return Renderer_Vk::s_instance();
 }
 
-Device_Vk* VkUtil::rootDevice() {
-	return static_cast<Device_Vk*>(Renderer::s_rootDevice());
+GpuDevice_Vk* VkUtil::rootDevice() {
+	return static_cast<GpuDevice_Vk*>(Renderer::s_rootDevice());
 }
 
 } // namespace axe

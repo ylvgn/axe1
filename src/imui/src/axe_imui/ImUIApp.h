@@ -3,7 +3,7 @@
 namespace axe {
 
 struct ImuiApp_CreateDesc : public NativeUIApp_CreateDesc {
-	RenderDevice::CreateDesc renderSystemDesc;
+	GpuDevice::CreateDesc renderSystemDesc;
 }; // ImuiApp_CreateDesc
 
 class ImUIApp : public NativeUIApp {
@@ -20,16 +20,16 @@ public:
 	}
 
 	Renderer*		renderer()		{ return _renderer.get(); }
-	RenderDevice*	renderDevice()	{ return _renderDevice.get(); }
+	GpuDevice*	renderDevice()	{ return _renderDevice.get(); }
 
 protected:
 	virtual void onCreate() override;
 
-	RenderDevice::CreateDesc _renderSystemDesc;
+	GpuDevice::CreateDesc _renderSystemDesc;
 
 private:
 	UPtr<Renderer>	   _renderer;
-	UPtr<RenderDevice> _renderDevice;
+	UPtr<GpuDevice> _renderDevice;
 }; // ImUIApp
 
 } // namespace axe

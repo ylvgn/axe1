@@ -1,7 +1,7 @@
 #pragma once
 
 #include "../RenderResource.h"
-#include <axe_render/buffer/RenderGpuBuffer.h>
+#include <axe_render/buffer/GpuBuffer.h>
 #include <axe_render/Renderer.h>
 
 namespace axe {
@@ -34,8 +34,8 @@ public:
 	RenderPrimitiveType primitive()		const;
 	const VertexLayout* vertexLayout()	const;
 
-	RenderGpuBuffer*	vertexBuffer()	const	{ return constCast(_vertexBuffer); }
-	RenderGpuBuffer*	indexBuffer()	const	{ return constCast(_indexBuffer); }
+	GpuBuffer*	vertexBuffer()	const	{ return constCast(_vertexBuffer); }
+	GpuBuffer*	indexBuffer()	const	{ return constCast(_indexBuffer); }
 	size_t				vertexCount()	const	{ return _vertexCount; }
 	size_t				indexCount()	const	{ return _indexCount; }
 	RenderDataType		indexType()		const	{ return _indexType; }
@@ -62,8 +62,8 @@ protected:
 	Vector<u8>				_vertexData;
 	Vector<u8>				_indexData;
 
-	SPtr<RenderGpuBuffer>	_vertexBuffer;
-	SPtr<RenderGpuBuffer>	_indexBuffer;
+	SPtr<GpuBuffer>	_vertexBuffer;
+	SPtr<GpuBuffer>	_indexBuffer;
 
 	size_t _vertexCount = 0;
 	size_t  _indexCount = 0;

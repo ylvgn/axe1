@@ -2,19 +2,19 @@
 
 #if AXE_RENDER_HAS_VK
 
-#include <axe_render/buffer/RenderGpuBuffer.h>
+#include <axe_render/buffer/GpuBuffer.h>
 #include "AXE_Vulkan.h"
 
 namespace axe {
 
-class Device_Vk;
+class GpuDevice_Vk;
 
-class GpuBuffer_Vk : public RenderGpuBuffer {
-	AXE_RTTI_INFO(GpuBuffer_Vk, RenderGpuBuffer)
+class GpuBuffer_Vk : public GpuBuffer {
+	AXE_RTTI_INFO(GpuBuffer_Vk, GpuBuffer)
 public:
 	using Base::Base;
 
-	Device_Vk*				renderDevice();
+	GpuDevice_Vk*				renderDevice();
 	AXE_VmaBuffer&			vmaBuffer()			{ return _buffer; }
 	const AXE_VmaBuffer&	vmaBuffer() const	{ return _buffer; }
 	::VkBuffer				vkBuffer()	const	{ return _buffer.handle(); }

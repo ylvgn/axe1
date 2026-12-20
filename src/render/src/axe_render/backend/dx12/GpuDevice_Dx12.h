@@ -2,16 +2,16 @@
 
 #if AXE_RENDER_HAS_DX12
 
-#include <axe_render/RenderDevice.h>
+#include <axe_render/GpuDevice.h>
 #include "Common_DX12.h"
 
 namespace axe {
 
-class Device_DX12 : public RenderDevice {
-	AXE_RTTI_INFO(Device_DX12, RenderDevice)
+class GpuDevice_Dx12 : public GpuDevice {
+	AXE_RTTI_INFO(GpuDevice_Dx12, GpuDevice)
 	using Util = DX12Util;
 public:
-	Device_DX12(CreateDesc& desc);
+	GpuDevice_Dx12(CreateDesc& desc);
 
 	DX12_IDXGIDevice*	dxgiDevice()	{ return _dxgiDevice; }
 	DX12_ID3D12Device*	d3dDevice()		{ return _d3dDevice; }
@@ -23,7 +23,7 @@ private:
 		, ::LPCSTR pDescription
 		, void* pContext)
 	{
-		auto* p = static_cast<Device_DX12*>(pContext);
+		auto* p = static_cast<GpuDevice_Dx12*>(pContext);
 		p->onD3D12MessageCallback(Category, Severity, ID, StrView(pDescription));
 	}
 
@@ -36,7 +36,7 @@ private:
 	ComPtr<DX12_IDXGIDevice>  _dxgiDevice;
 
 	ComPtr<DX12_ID3D12Device> _d3dDevice;
-}; // Device_DX12
+}; // GpuDevice_Dx12
 
 } // namespace axe
 

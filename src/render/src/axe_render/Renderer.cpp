@@ -1,5 +1,5 @@
 #include "Renderer.h"
-#include "RenderDevice.h"
+#include "GpuDevice.h"
 
 #include "backend/dx12/Renderer_DX12.h"
 #include "backend/vk/Renderer_Vk.h"
@@ -41,13 +41,13 @@ Renderer* Renderer::s_create(const CreateDesc& desc) {
 	return p;
 }
 
-RenderDevice* Renderer::createRenderDevice(RenderDevice_CreateDesc& desc) {
-	auto& device = _devices.emplace_back(onCreateRenderDevice(desc));
+GpuDevice* Renderer::createGpuDevice(GpuDevice_CreateDesc& desc) {
+	auto& device = _devices.emplace_back(onCreateGpuDevice(desc));
 	AXE_ASSERT(device->capabilities() != nullptr);
 	return device;
 }
 
-void Renderer::onRenderDeviceDestroy(RenderDevice* device) {
+void Renderer::onGpuDeviceDestroy(GpuDevice* device) {
 	_devices.eraseUnsorted(device);
 }
 

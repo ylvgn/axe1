@@ -10,7 +10,7 @@ namespace axe {
 class Context_Vk_Win32 : public Context_Vk_Base {
 	AXE_RTTI_INFO(Context_Vk_Win32, Context_Vk_Base)
 public:
-	Context_Vk_Win32(RenderDevice& device, const CreateDesc& desc);
+	Context_Vk_Win32(GpuDevice& device, const CreateDesc& desc);
 	~Context_Vk_Win32() noexcept;
 
 	AXE_VkSurfaceKHR&	surface() { return _surface_vk; }

@@ -8,7 +8,7 @@ void ImUIApp::onCreate() {
 	_renderer.reset(Renderer::s_create(_renderSystemDesc));
 
 	{ // create render device (root)
-		_renderDevice.reset(_renderer->createRenderDevice(_renderSystemDesc));
+		_renderDevice.reset(_renderer->createGpuDevice(_renderSystemDesc));
 		AXE_ASSERT(_renderer->devices().size() > 0);
 	}
 }

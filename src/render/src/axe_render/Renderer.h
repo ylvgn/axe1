@@ -23,7 +23,7 @@ public:
 	static Renderer*	 s_create(const CreateDesc& desc);
 
 	static Renderer*	 s_instance();
-	static RenderDevice* s_rootDevice() { auto* t = s_instance(); return t ? t->findDevice(0) : nullptr; }
+	static GpuDevice* s_rootDevice() { auto* t = s_instance(); return t ? t->findDevice(0) : nullptr; }
 
 	bool	multithread() const { return _multithread; }
 
@@ -31,21 +31,21 @@ public:
 
 	const RenderAdapterInfo* findAdapterInfo(int i = 0) const { return _adapterInfos.inBound(i) ? &_adapterInfos[i] : nullptr; }
 
-	RenderDevice* findDevice(int i) const { return _devices.inBound(i) ? _devices[i] : nullptr; }
-	Span<RenderDevice*> devices() { return _devices; }
+	GpuDevice* findDevice(int i) const { return _devices.inBound(i) ? _devices[i] : nullptr; }
+	Span<GpuDevice*> devices() { return _devices; }
 
-	RenderDevice*	createRenderDevice(RenderDevice_CreateDesc& desc);
-	void			onRenderDeviceDestroy(RenderDevice* device);
+	GpuDevice*	createGpuDevice(GpuDevice_CreateDesc& desc);
+	void			onGpuDeviceDestroy(GpuDevice* device);
 
 	AXE_RenderObject_LIST(AXE_RenderSystem_NewObject, AXE_EMPTY, =0)
 	
 protected:
 	Renderer(const CreateDesc& desc) noexcept; // please create from Renderer::s_create
 
-	virtual RenderDevice* onCreateRenderDevice(RenderDevice_CreateDesc& desc) = 0;
+	virtual GpuDevice* onCreateGpuDevice(GpuDevice_CreateDesc& desc) = 0;
 
 	Vector<RenderAdapterInfo, 1> _adapterInfos;
-	Vector<RenderDevice*, 1>	 _devices;
+	Vector<GpuDevice*, 1>	 _devices;
 
 private:
 	bool _multithread : 1;

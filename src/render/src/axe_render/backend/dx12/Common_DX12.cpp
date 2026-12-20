@@ -6,7 +6,7 @@
 
 #include "Common_DX12.h"
 #include "Renderer_DX12.h"
-#include "Device_DX12.h"
+#include "GpuDevice_Dx12.h"
 
 namespace axe {
 
@@ -69,8 +69,8 @@ DX12_IDXGIFactory* DX12Util::dxgiFactory() {
 	return renderer()->dxgiFactory();
 }
 
-Device_DX12* DX12Util::rootDevice() {
-	return static_cast<Device_DX12*>(Renderer::s_rootDevice());
+GpuDevice_Dx12* DX12Util::rootDevice() {
+	return static_cast<GpuDevice_Dx12*>(Renderer::s_rootDevice());
 }
 
 void DX12Util::setDebugName(::ID3D12Object* pObject, StrView name) {

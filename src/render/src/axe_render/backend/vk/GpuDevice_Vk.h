@@ -2,16 +2,16 @@
 
 #if AXE_RENDER_HAS_VK
 
-#include <axe_render/RenderDevice.h>
+#include <axe_render/GpuDevice.h>
 #include "AXE_Vulkan.h"
 
 namespace axe {
 
-class Device_Vk : public RenderDevice {
-	AXE_RTTI_INFO(Device_Vk, RenderDevice)
+class GpuDevice_Vk : public GpuDevice {
+	AXE_RTTI_INFO(GpuDevice_Vk, GpuDevice)
 	using Util = VkUtil;
 public:
-	Device_Vk(CreateDesc& desc);
+	GpuDevice_Vk(CreateDesc& desc);
 
 	operator ::VkDevice()					{ return _device; }
 	operator ::VkPhysicalDevice()			{ return _phyDev ? _phyDev->handle() : VK_NULL_HANDLE; }
@@ -22,12 +22,12 @@ public:
 	AXE_VkPhysicalDevice*	physicalDevice()	{ return _phyDev; }
 
 protected:
-	virtual UPtr<RenderGpuBuffer> onCreateGpuBuffer(const RenderGpuBuffer_CreateDesc& desc) final;
+	virtual UPtr<GpuBuffer> onCreateGpuBuffer(const GpuBuffer_CreateDesc& desc) final;
 
 private:
 	AXE_VkDevice			_device;
 	AXE_VkPhysicalDevice*	_phyDev = nullptr;
-}; // Device_Vk
+}; // GpuDevice_Vk
 
 } // namespace axe
 

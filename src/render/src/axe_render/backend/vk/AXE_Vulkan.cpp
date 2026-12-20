@@ -1,7 +1,7 @@
 #if AXE_RENDER_HAS_VK
 
 #include "AXE_Vulkan.h"
-#include "Device_Vk.h"
+#include "GpuDevice_Vk.h"
 #include "Capabilities_Vk.h"
 
 namespace axe {
@@ -362,7 +362,7 @@ AXE_VkDevice::operator ::VkPhysicalDevice()	{ return physicalDevice()->handle();
 ::VkInstance AXE_VkDevice::inst()	  { return _device->vkInst(); }
 AXE_VkDevice::operator ::VkInstance() { return inst(); }
 
-void AXE_VkDevice::create(Device_Vk& device) {
+void AXE_VkDevice::create(GpuDevice_Vk& device) {
 	::VkResult err;
 	
 	destroy();

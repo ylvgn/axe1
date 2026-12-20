@@ -10,7 +10,7 @@ class MaterialPass;
 
 enum class MonitorDisplayMode		: u8;
 enum class RenderCommandType		: u32;
-enum class RenderGpuBufferType		: u8;
+enum class GpuBufferType			: u8;
 enum class RenderState_BlendFactor	: u8;
 enum class RenderState_BlendOp		: u8;
 enum class RenderState_DepthTestOp	: u8;
@@ -30,10 +30,10 @@ class RenderCommand_SetScissorRect;
 class RenderCommand_SwapBuffers;
 AXE_RenderObject_ForwardDeclare(RenderContext)
 class RenderDataTypeUtil;
-class RenderDeviceObject;
-AXE_RenderObject_ForwardDeclare(RenderDevice)
+class GpuDeviceObject;
+AXE_RenderObject_ForwardDeclare(GpuDevice)
 class RenderFence;
-AXE_RenderObject_ForwardDeclare(RenderGpuBuffer)
+AXE_RenderObject_ForwardDeclare(GpuBuffer)
 AXE_RenderObject_ForwardDeclare(RenderGpuQuery)
 AXE_RenderObject_ForwardDeclare(RenderGpuStorageBuffer)
 class RenderIndexArray;

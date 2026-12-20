@@ -3,7 +3,7 @@
 
 #include <axe_render/vertex/Vertex.h>
 #include <axe_render/vertex/VertexLayoutManager.h>
-#include <axe_render/RenderDevice.h>
+#include <axe_render/GpuDevice.h>
 
 namespace axe {
 
@@ -494,7 +494,7 @@ void RenderSubMesh::_setVertexBuffer(ByteSpan vertexData) {
 	AXE_ASSERT(_vertexCount > 0);
 	AXE_ASSERT(!vertexData.empty());
 
-	RenderGpuBuffer::CreateDesc desc;
+	GpuBuffer::CreateDesc desc;
 	desc.type		= GpuBufferType::Vertex;
 	desc.bufferSize = vertexData.size();
 
@@ -507,7 +507,7 @@ void RenderSubMesh::_setIndexBuffer(ByteSpan indexData) {
 	AXE_ASSERT(_indexCount > 0);
 	AXE_ASSERT(!indexData.empty());
 
-	RenderGpuBuffer::CreateDesc desc;
+	GpuBuffer::CreateDesc desc;
 	desc.type		= GpuBufferType::Index;
 	desc.bufferSize = indexData.size();
 

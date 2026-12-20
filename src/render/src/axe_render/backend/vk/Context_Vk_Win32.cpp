@@ -2,14 +2,14 @@
 
 #include "Context_Vk_Win32.h"
 #include "Renderer_Vk.h"
-#include "Device_Vk.h"
+#include "GpuDevice_Vk.h"
 #include "GpuBuffer_Vk.h"
 #include <axe_render/vertex/Vertex.h>
 #include <axe_render/command/RenderCommand.h>
 
 namespace axe {
 
-Context_Vk_Win32::Context_Vk_Win32(RenderDevice& device, const CreateDesc& desc)
+Context_Vk_Win32::Context_Vk_Win32(GpuDevice& device, const CreateDesc& desc)
 	: Base(device, desc)
 {
 	_dev = &renderDevice()->vkDevice();

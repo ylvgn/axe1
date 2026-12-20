@@ -4,7 +4,7 @@
 
 namespace axe {
 
-class RenderGpuBuffer_CreateDesc {
+class GpuBuffer_CreateDesc {
 	static const constexpr size_t kByteStride = 16;
 public:
 	using Type = GpuBufferType;
@@ -12,20 +12,20 @@ public:
 	Type	type		= Type::None;
 	size_t	bufferSize	= 0;
 	size_t	byteStride	= kByteStride; // <-- byteStride: vertex/index no need this, only for Structured/ConstBuf
-}; // RenderGpuBuffer_CreateDesc
+}; // GpuBuffer_CreateDesc
 
 
-class RenderGpuBuffer : public RenderResource {
-	AXE_RTTI_INFO(RenderGpuBuffer, RenderResource)
+class GpuBuffer : public RenderResource {
+	AXE_RTTI_INFO(GpuBuffer, RenderResource)
 public:
-	using Type		 = RenderGpuBufferType;
-	using CreateDesc = RenderGpuBuffer_CreateDesc;
+	using Type		 = GpuBufferType;
+	using CreateDesc = GpuBuffer_CreateDesc;
 
 	using Base::Base;
 
-	axeRenderResources_InterfaceFunctions(RenderGpuBuffer)
+	axeRenderResources_InterfaceFunctions(GpuBuffer)
 
-	void create(const CreateDesc& desc); // please create from RenderDevice::createGpuBuffer
+	void create(const CreateDesc& desc); // please create from GpuDevice::createGpuBuffer
 
 	size_t	bufferSize() const { return _desc.bufferSize; }
 	void	uploadToGpu(ByteSpan data, size_t offset = 0);
@@ -37,6 +37,6 @@ protected:
 	virtual void onUploadToGpu(ByteSpan data, size_t offset) = 0;
 
 	CreateDesc _desc;
-}; // RenderGpuBuffer
+}; // GpuBuffer
 
 } // namespace axe

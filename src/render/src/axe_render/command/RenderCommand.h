@@ -1,7 +1,7 @@
 #pragma once
 
 #include <axe_render/vertex/VertexLayoutManager.h>
-#include <axe_render/buffer/RenderGpuBuffer.h>
+#include <axe_render/buffer/GpuBuffer.h>
 
 namespace axe {
 
@@ -112,9 +112,9 @@ public:
 
 	const VertexLayout*		vertexLayout = nullptr;
 
-	SPtr<RenderGpuBuffer>	vertexBuffer;
+	SPtr<GpuBuffer>	vertexBuffer;
 	RenderDataType			indexType = RenderDataType::UInt16;
-	SPtr<RenderGpuBuffer>	indexBuffer;
+	SPtr<GpuBuffer>	indexBuffer;
 
 //  TODO
 //	SPtr<Material>			material;

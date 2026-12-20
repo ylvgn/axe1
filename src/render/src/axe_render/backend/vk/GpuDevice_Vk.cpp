@@ -1,6 +1,6 @@
 #if AXE_RENDER_HAS_VK
 
-#include "Device_Vk.h"
+#include "GpuDevice_Vk.h"
 #include "Renderer_Vk.h"
 #include "RenderContext_Vk.h"
 #include "Capabilities_Vk.h"
@@ -8,7 +8,7 @@
 
 namespace axe {
 
-Device_Vk::Device_Vk(CreateDesc& desc)
+GpuDevice_Vk::GpuDevice_Vk(CreateDesc& desc)
 	: Base(desc)
 	, _phyDev(nullptr)
 {
@@ -38,8 +38,8 @@ Device_Vk::Device_Vk(CreateDesc& desc)
 	_device.create(*this);
 }
 
-UPtr<RenderGpuBuffer> Device_Vk::onCreateGpuBuffer(const RenderGpuBuffer_CreateDesc& desc) {
-	return UPtr<RenderGpuBuffer>(new GpuBuffer_Vk(*this));
+UPtr<GpuBuffer> GpuDevice_Vk::onCreateGpuBuffer(const GpuBuffer_CreateDesc& desc) {
+	return UPtr<GpuBuffer>(new GpuBuffer_Vk(*this));
 }
 
 } // namespace axe

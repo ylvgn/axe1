@@ -59,7 +59,7 @@ using DX12_ID3D12DescriptorHeap						= ID3D12DescriptorHeap;
 class CommandQueue_DX12;
 class RenderContext_DX12;
 class Capabilities_DX12;
-class Device_DX12;
+class GpuDevice_Dx12;
 class DescriptorHandle_DX12;
 class Fence_DX12;
 class GpuBuffer_DX12;
@@ -77,7 +77,7 @@ public:
 
 	static Renderer_DX12*		renderer();
 	static DX12_IDXGIFactory*	dxgiFactory();
-	static Device_DX12*			rootDevice();
+	static GpuDevice_Dx12*			rootDevice();
 
 	static void convert(Rect2f& o, const ::D3D12_RECT& i) {
 		using T = decltype(o.x);

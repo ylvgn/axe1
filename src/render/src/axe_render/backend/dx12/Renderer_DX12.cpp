@@ -1,7 +1,7 @@
 #if AXE_RENDER_HAS_DX12
 
 #include "Renderer_DX12.h"
-#include "Device_DX12.h"
+#include "GpuDevice_Dx12.h"
 #include "RenderContext_DX12.h"
 
 namespace axe {
@@ -215,12 +215,12 @@ Renderer_DX12::LiveObjectReporter::~LiveObjectReporter() {
 }
 #endif
 
-Device_DX12* Renderer_DX12::findDevice(int i) const {
-	return static_cast<Device_DX12*>(Base::findDevice(i));
+GpuDevice_Dx12* Renderer_DX12::findDevice(int i) const {
+	return static_cast<GpuDevice_Dx12*>(Base::findDevice(i));
 }
 
-Span< Device_DX12* > Renderer_DX12::devices() {
-	using DST = Device_DX12*;
+Span< GpuDevice_Dx12* > Renderer_DX12::devices() {
+	using DST = GpuDevice_Dx12*;
 	return Span<DST>(reinterpret_cast<DST*>(_devices.data()), _devices.size());
 }
 
@@ -229,8 +229,8 @@ DX12_ID3D12Device* Renderer_DX12::d3dDevice(int i) {
 	return p ? p->d3dDevice() : nullptr;
 }
 
-RenderDevice* Renderer_DX12::onCreateRenderDevice(RenderDevice_CreateDesc& desc) {
-	return new Device_DX12(desc);
+GpuDevice* Renderer_DX12::onCreateGpuDevice(GpuDevice_CreateDesc& desc) {
+	return new GpuDevice_Dx12(desc);
 }
 
 } // namespace axe

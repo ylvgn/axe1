@@ -1,12 +1,12 @@
 #pragma once
 
-#include "RenderDeviceObject.h"
+#include "GpuDeviceObject.h"
 
 namespace axe {
 
 #define RenderResourceType_ENUM_LIST(E) \
 	E(Unknown, )                        \
-	E(RenderGpuBuffer, )                \
+	E(GpuBuffer, )                \
 	E(Texture, )                        \
 	E(Shader, )                         \
 	E(Material, )                       \
@@ -15,8 +15,8 @@ namespace axe {
 AXE_ENUM_CLASS(RenderResourceType, u8);
 
 
-class RenderResource : public RenderDeviceObject {
-	AXE_RTTI_INFO(RenderResource, RenderDeviceObject)
+class RenderResource : public GpuDeviceObject {
+	AXE_RTTI_INFO(RenderResource, GpuDeviceObject)
 public:
 	using Base::Base;
 

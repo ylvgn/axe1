@@ -2,13 +2,13 @@
 
 #if AXE_RENDER_HAS_DX12
 
-#include <axe_render/buffer/RenderGpuBuffer.h>
+#include <axe_render/buffer/GpuBuffer.h>
 #include "Common_DX12.h"
 
 namespace axe {
 
-class GpuBuffer_DX12 : public RenderGpuBuffer {
-	AXE_RTTI_INFO(GpuBuffer_DX12, RenderGpuBuffer)
+class GpuBuffer_DX12 : public GpuBuffer {
+	AXE_RTTI_INFO(GpuBuffer_DX12, GpuBuffer)
 public:
 	//DX12_ID3DBuffer* d3dBuf() { return _d3dBuf; }
 

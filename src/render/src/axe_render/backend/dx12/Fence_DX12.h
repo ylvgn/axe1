@@ -21,7 +21,7 @@ public:
 
 	virtual bool onCheckCompleted() override;
 
-	void create(Device_DX12* device);
+	void create(GpuDevice_Dx12* device);
 	void destroy();
 
 	DX12_ID3D12Fence* d3dFence() { return _d3dFence; }
@@ -51,7 +51,7 @@ public:
 		void gpuSignal(::ID3D12CommandQueue* d3dCmdQueue);
 		void gpuWait(::ID3D12CommandQueue* d3dCmdQueue);
 	protected:
-		Fence::Fence(Device_DX12& device) noexcept;
+		Fence::Fence(GpuDevice_Dx12& device) noexcept;
 	private:
 		Fence() = delete;
 		void resetFenceValue();
@@ -62,7 +62,7 @@ public:
 
     ~FencePool_DX12() { destroy(); }
 
-    void create(Device_DX12* device);
+    void create(GpuDevice_Dx12* device);
 	void destroy();
 
     Fence*	acquire(const SrcLoc& srcLoc);
@@ -75,7 +75,7 @@ private:
 	void		_popBackToRunning();
 	UPtr<Fence> _ctorNewFence(const SrcLoc& srcLoc);
 
-    Device_DX12*   _device = nullptr;
+    GpuDevice_Dx12*   _device = nullptr;
 	Vector< UPtr<Fence>, 4> _idleList;
 	Vector< UPtr<Fence>, 4> _runningList;
     Mutex		   _mutex;

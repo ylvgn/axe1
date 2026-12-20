@@ -1,11 +1,11 @@
 #pragma once
 
-#include "../RenderDeviceObject.h"
+#include "../GpuDeviceObject.h"
 
 namespace axe {
 
-class RenderFence : public RenderDeviceObject {
-	AXE_RTTI_INFO(RenderFence, RenderDeviceObject)
+class RenderFence : public GpuDeviceObject {
+	AXE_RTTI_INFO(RenderFence, GpuDeviceObject)
 public:
 	using Base::Base;
 

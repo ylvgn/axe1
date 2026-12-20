@@ -1,6 +1,6 @@
 #pragma once
 
-#include "RenderDeviceObject.h"
+#include "GpuDeviceObject.h"
 
 namespace axe {
 
@@ -22,8 +22,8 @@ public:
 }; // RenderContext_CreateDesc
 
 
-class RenderContext : public RenderDeviceObject {
-	AXE_RTTI_INFO(RenderContext, RenderDeviceObject)
+class RenderContext : public GpuDeviceObject {
+	AXE_RTTI_INFO(RenderContext, GpuDeviceObject)
 public:
 	using CreateDesc	= RenderContext_CreateDesc;
 	using EventHandler	= RenderContext_EventHandler;
@@ -55,7 +55,7 @@ public:
 #endif
 
 protected:
-	RenderContext(RenderDevice& device, const CreateDesc& desc) noexcept; // please create from 'Renderer::newRenderContext'
+	RenderContext(GpuDevice& device, const CreateDesc& desc) noexcept; // please create from 'Renderer::newRenderContext'
 
 	template<class IMPL>
 	void _dispatch(IMPL* impl, RenderCommandBuffer& cmdBuf) {

@@ -1,7 +1,7 @@
 #if AXE_RENDER_HAS_DX12
 
 #include "RenderContext_DX12.h"
-#include "Device_DX12.h"
+#include "GpuDevice_Dx12.h"
 #include "Renderer_DX12.h"
 
 #include <axe_render/vertex/Vertex.h>
@@ -14,11 +14,11 @@ DX12_ID3D12Device* RenderContext_DX12::d3dDevice() {
 	return renderDevice()->d3dDevice();
 }
 
-Device_DX12* RenderContext_DX12::renderDevice() {
-	return static_cast<Device_DX12*>(_device);
+GpuDevice_Dx12* RenderContext_DX12::renderDevice() {
+	return static_cast<GpuDevice_Dx12*>(_device);
 }
 
-RenderContext_DX12::RenderContext_DX12(RenderDevice& device, const CreateDesc& desc)
+RenderContext_DX12::RenderContext_DX12(GpuDevice& device, const CreateDesc& desc)
 	: Base(device, desc)
 {
 	::HRESULT hr;

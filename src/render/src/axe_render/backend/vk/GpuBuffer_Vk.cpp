@@ -1,12 +1,12 @@
 #if AXE_RENDER_HAS_VK
 
 #include "GpuBuffer_Vk.h"
-#include "Device_Vk.h"
+#include "GpuDevice_Vk.h"
 
 namespace axe {
 
-Device_Vk* GpuBuffer_Vk::renderDevice() {
-	return static_cast<Device_Vk*>(_device);
+GpuDevice_Vk* GpuBuffer_Vk::renderDevice() {
+	return static_cast<GpuDevice_Vk*>(_device);
 }
 
 void GpuBuffer_Vk::onCreate(const CreateDesc& desc) {

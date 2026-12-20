@@ -36,7 +36,7 @@ namespace axe {
 
 class Renderer_Vk;
 class Capabilities_Vk;
-class Device_Vk;
+class GpuDevice_Vk;
 
 	
 #if 0
@@ -75,7 +75,7 @@ public:
 	}
 
 	static Renderer_Vk*		renderer();
-	static Device_Vk*		rootDevice();
+	static GpuDevice_Vk*		rootDevice();
 	static class AXE_VkAllocatorCallbacks* allocCallbacks();
 	
 	static ::VkPrimitiveTopology	getVkPrimitiveTopology(RenderPrimitiveType t);

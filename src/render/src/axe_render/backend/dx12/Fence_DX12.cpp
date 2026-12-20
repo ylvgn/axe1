@@ -1,7 +1,7 @@
 #if AXE_RENDER_HAS_DX12
 
 #include "Fence_DX12.h"
-#include "Device_DX12.h"
+#include "GpuDevice_Dx12.h"
 
 namespace axe  {
 
@@ -9,7 +9,7 @@ namespace axe  {
 #pragma mark ========= Fence_DX12 ============
 #endif
 
-void Fence_DX12::create(Device_DX12* device) {
+void Fence_DX12::create(GpuDevice_Dx12* device) {
 	AXE_ASSERT(device);
 
 	destroy();
@@ -51,7 +51,7 @@ bool Fence_DX12::onCheckCompleted() {
 #if 0
 #pragma mark ========= FencePool_DX12::Fence ============
 #endif
-FencePool_DX12::Fence::Fence(Device_DX12& device) noexcept
+FencePool_DX12::Fence::Fence(GpuDevice_Dx12& device) noexcept
 	: Base(device)
 {
 /*
@@ -63,7 +63,7 @@ FencePool_DX12::Fence::Fence(Device_DX12& device) noexcept
 }
 
 void FencePool_DX12::Fence::create(const SrcLoc& srcLoc) {
-	Base::create(static_cast<Device_DX12*>(_device));
+	Base::create(static_cast<GpuDevice_Dx12*>(_device));
 
 #if defined(_DEBUG)
 	auto debugName = TempString::s_format("{}", srcLoc);
@@ -134,7 +134,7 @@ FencePool_DX12::FencePool_DX12() {
 	create(Util::rootDevice());
 }
 
-void FencePool_DX12::create(Device_DX12* device) {
+void FencePool_DX12::create(GpuDevice_Dx12* device) {
 	destroy();
 
 	_device = device;
