@@ -7,6 +7,9 @@
 namespace axe {
 
 class AXE_VkInstance;
+class AXE_VkCommandPool;
+class AXE_VkDeviceQueue;
+class AXE_VmaBuffer;
 enum class AXE_VkQueueFamilyIndex : u32 { Invalid = INT_MAX };
 
 struct AXE_VkApplicationInfo : public ::VkApplicationInfo {
@@ -148,6 +151,8 @@ public:
 	void getQueue	  (class AXE_VkDeviceQueue& outQueue, AXE_VkQueueFamilyIndex queueFamilyIndex, u32 queueIndex);
 	void getGraphQueue(class AXE_VkDeviceQueue& outQueue, u32 queueIndex = 0) { getQueue(outQueue, _graphQueueFamilyIndex, queueIndex); }
 
+	void uploadToBuffer(AXE_VmaBuffer& dstBuffer, ByteSpan data, VkDeviceSize dstOffset = 0);
+
 	Device_Vk* device() const { return _device; }
 	explicit operator bool() const { return _handle != VK_NULL_HANDLE; }
 	
@@ -169,6 +174,9 @@ private:
 	Device_Vk*		_device 		= nullptr;
 
 	AXE_VkQueueFamilyIndex	_graphQueueFamilyIndex = AXE_VkQueueFamilyIndex::Invalid;
+
+	UPtr<AXE_VkCommandPool>	_uploadCmdPool;
+	UPtr<AXE_VkDeviceQueue>	_uploadQueue;
 }; // AXE_VkDevice
 
 

@@ -121,10 +121,10 @@ void RenderMesh::createQuad(float w, float h) {
 	   !/    !
 	   2 --- 3
 	*/
-	src.pos[0].set(-halfW, halfH, 0); src.uv[0][1].set(0,0);
-	src.pos[1].set( halfW, halfH, 0); src.uv[0][2].set(0,1);
-	src.pos[2].set(-halfW,-halfH, 0); src.uv[0][3].set(1,0);
-	src.pos[3].set( halfW,-halfH, 0); src.uv[0][4].set(1,1);
+	src.pos[0].set(-halfW, halfH, 0); src.uv[0][0].set(0,0);
+	src.pos[1].set( halfW, halfH, 0); src.uv[0][1].set(1,0);
+	src.pos[2].set(-halfW,-halfH, 0); src.uv[0][2].set(0,1);
+	src.pos[3].set( halfW,-halfH, 0); src.uv[0][3].set(1,1);
 
 	for (int i = 0; i < nVertices; ++i) {
 		src.normal[i].set(0, 0, 0);
@@ -135,6 +135,8 @@ void RenderMesh::createQuad(float w, float h) {
 		0, 1, 2,
 		2, 1, 3,
 	});
+
+	create(src);
 }
 
 void RenderMesh::createSphere(float radius, int nU, int nV) {
@@ -385,7 +387,6 @@ void RenderSubMesh::setIndexData(const Span<const u16> indexData) {
 			setIndexCount(indexData.size());
 			auto byteSpan = ByteSpan_make(indexData);
 			_indexData.assign(byteSpan.begin(), byteSpan.end());
-			_indexCount = _indexData.size();
 		} break;
 		case SRC::UInt32: {
 			using DST_T = u32;
@@ -497,8 +498,8 @@ void RenderSubMesh::_setVertexBuffer(ByteSpan vertexData) {
 	desc.type		= GpuBufferType::Vertex;
 	desc.bufferSize = vertexData.size();
 
-	//_vertexBuffer = SPtr_fromUPtr(Renderer::s_rootDevice()->createGpuBuffer(desc)); TODO
-	//_vertexBuffer->uploadToGpu(vertexData); TODO
+	_vertexBuffer = SPtr_fromUPtr(Renderer::s_rootDevice()->createGpuBuffer(desc));
+	_vertexBuffer->uploadToGpu(vertexData);
 }
 
 void RenderSubMesh::_setIndexBuffer(ByteSpan indexData) {
@@ -510,8 +511,8 @@ void RenderSubMesh::_setIndexBuffer(ByteSpan indexData) {
 	desc.type		= GpuBufferType::Index;
 	desc.bufferSize = indexData.size();
 
-	//_indexBuffer = SPtr_fromUPtr(Renderer::s_rootDevice()->createGpuBuffer(desc)); TODO
-	//_indexBuffer->uploadToGpu(indexData); TODO
+	_indexBuffer = SPtr_fromUPtr(Renderer::s_rootDevice()->createGpuBuffer(desc));
+	_indexBuffer->uploadToGpu(indexData);
 }
 
 } // namespace axe

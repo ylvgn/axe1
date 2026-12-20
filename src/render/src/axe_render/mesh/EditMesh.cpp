@@ -5,9 +5,25 @@ namespace axe {
 #if 0
 #pragma mark ========= EditMeshUtil ============
 #endif
-void EditMeshUtil::addColors(EditMesh& src, const Color4b& solidColor) {
+void EditMeshUtil::addVertexColors(EditMesh& src, const Color4b& solidColor) {
 	for (size_t i = src.color.size(); i < src.pos.size(); ++i) {
 		src.color.emplace_back(solidColor);
+	}
+}
+
+void EditMeshUtil::addVertexColorsByNormals(EditMesh& src) {
+	AXE_ASSERT(src.normal.size() == src.pos.size());
+
+	size_t vertexCount = src.pos.size();
+	src.color.resize(vertexCount);
+	for (size_t i = 0; i < vertexCount; ++i) {
+		AXE_TODO("const auto& n = src.normal[i]; --> Allow operator in Tuple")
+		Vec3f nl = Vec3f(src.normal[i]); // [-1, 1]
+		auto color01 = Math::clamp(nl * 0.5f + 0.5f, Vec3f::s_zero(), Vec3f::s_one()); // [0, 1]
+		u8 r = static_cast<u8>(color01.x * 255.0f);
+		u8 g = static_cast<u8>(color01.y * 255.0f);
+		u8 b = static_cast<u8>(color01.z * 255.0f);
+		src.color[i].set(r, g, b, 255);
 	}
 }
 

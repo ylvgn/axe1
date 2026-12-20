@@ -21,6 +21,9 @@ public:
 	AXE_VkDevice&			vkDevice()			{ return _device; }
 	AXE_VkPhysicalDevice*	physicalDevice()	{ return _phyDev; }
 
+protected:
+	virtual UPtr<RenderGpuBuffer> onCreateGpuBuffer(const RenderGpuBuffer_CreateDesc& desc) final;
+
 private:
 	AXE_VkDevice			_device;
 	AXE_VkPhysicalDevice*	_phyDev = nullptr;

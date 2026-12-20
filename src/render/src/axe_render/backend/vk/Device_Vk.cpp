@@ -4,6 +4,7 @@
 #include "Renderer_Vk.h"
 #include "RenderContext_Vk.h"
 #include "Capabilities_Vk.h"
+#include "GpuBuffer_Vk.h"
 
 namespace axe {
 
@@ -35,6 +36,10 @@ Device_Vk::Device_Vk(CreateDesc& desc)
 	
 	_capabilities = new Capabilities_Vk(*_phyDev);
 	_device.create(*this);
+}
+
+UPtr<RenderGpuBuffer> Device_Vk::onCreateGpuBuffer(const RenderGpuBuffer_CreateDesc& desc) {
+	return UPtr<RenderGpuBuffer>(new GpuBuffer_Vk(*this));
 }
 
 } // namespace axe

@@ -338,13 +338,18 @@ void AXE_VkPhysicalDeviceList::create(VkInstance inst) {
 }
 
 void AXE_VkDevice::destroy() {
+	if (_handle) {
+		::vkDeviceWaitIdle(_handle);
+	}
+	_uploadCmdPool.reset();
+	_uploadQueue.reset();
+
 	if (_vmaAllocator) {
 		vmaDestroyAllocator(_vmaAllocator);
 		_vmaAllocator = VK_NULL_HANDLE;
 	}
 	
 	if (_handle) {
-		::vkDeviceWaitIdle(_handle);
 		const VkAllocationCallbacks* pAllocator = VkUtil::allocCallbacks();
 		::vkDestroyDevice(_handle, pAllocator);
 		_handle = VK_NULL_HANDLE;
@@ -442,6 +447,12 @@ void AXE_VkDevice::create(Device_Vk& device) {
 	volkLoadDevice(_handle);
 
 	_createAllocator();
+
+	_uploadQueue.reset(new AXE_VkDeviceQueue());
+	getGraphQueue(*_uploadQueue);
+
+	_uploadCmdPool.reset(new AXE_VkCommandPool());
+	_uploadCmdPool->create(*this, _graphQueueFamilyIndex);
 }
 
 void AXE_VkDevice::_createAllocator() {
@@ -484,6 +495,45 @@ void AXE_VkDevice::_createAllocator() {
 void AXE_VkDevice::getQueue(class AXE_VkDeviceQueue& outQueue, AXE_VkQueueFamilyIndex queueFamilyIndex, u32 queueIndex) {
 	outQueue._dev = this;
 	vkGetDeviceQueue(*this, enumInt(queueFamilyIndex), queueIndex, &outQueue._handle);
+}
+
+void AXE_VkDevice::uploadToBuffer(AXE_VmaBuffer& dstBuffer, ByteSpan data, VkDeviceSize dstOffset) {
+	if (data.empty())
+		return;
+
+	AXE_ASSERT(_uploadCmdPool != nullptr && _uploadQueue != nullptr);
+
+	Int uploadSize = axe_safe_cast_from(data.size_bytes());
+
+	AXE_VmaBuffer stagingBuffer;
+	stagingBuffer.create(*this, GpuBufferType::StagingToGpu, uploadSize);
+	if (auto scoped = stagingBuffer.mapMemory(uploadSize)) {
+		scoped.copyData(data);
+	}
+
+	AXE_VkFence			fenceOneTime;
+	AXE_VkCommandBuffer cbOneTime;
+	fenceOneTime.create(*this, false);
+	cbOneTime.create(*_uploadCmdPool);
+
+	cbOneTime.beginCommand();
+	{
+		VkBufferCopy copyRegion{};
+		copyRegion.srcOffset = 0;
+		copyRegion.dstOffset = dstOffset;
+		copyRegion.size		 = static_cast<VkDeviceSize>(uploadSize);
+		::vkCmdCopyBuffer(cbOneTime, stagingBuffer, dstBuffer, 1, &copyRegion);
+	}
+	cbOneTime.endCommand();
+
+	VkSubmitInfo oneTimeSI{};
+	oneTimeSI.sType				 = VK_STRUCTURE_TYPE_SUBMIT_INFO;
+	oneTimeSI.commandBufferCount = 1;
+	oneTimeSI.pCommandBuffers	 = &cbOneTime.handle();
+
+	Span<VkSubmitInfo> infos(&oneTimeSI, 1);
+	_uploadQueue->submit(infos, fenceOneTime);
+	fenceOneTime.wait(::eastl::nullopt);
 }
 
 void AXE_VkDeviceQueue::submit(Span<::VkSubmitInfo> infos, VkFence fenceToSignal) {
@@ -1036,7 +1086,7 @@ void AXE_VmaBuffer::create(AXE_VkDevice& dev
 			vmaUsage = VMA_MEMORY_USAGE_GPU_ONLY;
 			vmaFlag  = 0;
 		}break;
-	//----		
+	//----
 		case GpuBufferType::StagingToGpu: {
 			// Instead of creating/destroying staging buffer every time, create one persistent staging buffer for all uploads
 				// just let VkBufferCreateInfo::size big enough

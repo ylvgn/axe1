@@ -11,6 +11,7 @@ class Context_Vk_Win32 : public Context_Vk_Base {
 	AXE_RTTI_INFO(Context_Vk_Win32, Context_Vk_Base)
 public:
 	Context_Vk_Win32(RenderDevice& device, const CreateDesc& desc);
+	~Context_Vk_Win32() noexcept;
 
 	AXE_VkSurfaceKHR&	surface() { return _surface_vk; }
 	
@@ -38,8 +39,9 @@ public:
 	bool updateSwapchain{ false };
 	
 	AXE_VkCommandPool							commandPool;
-	VkPipeline									pipeline{ VK_NULL_HANDLE };
+	VkShaderModule								shaderModule{ VK_NULL_HANDLE };
 	VkPipelineLayout							pipelineLayout{ VK_NULL_HANDLE };
+	Map<Pair<const VertexLayout*, RenderPrimitiveType>, VkPipeline> pipelines;
 	
 	//VkImage									depthImage;
 	//VmaAllocator								allocator{ VK_NULL_HANDLE };
@@ -53,10 +55,6 @@ public:
 	Vector<AXE_VkFence,			maxFramesInFlight>	fences;
 	Vector<AXE_VkSemaphore,		maxFramesInFlight>	imageAcquiredSemaphores;
 	Vector<AXE_VkSemaphore>							renderCompleteSemaphores;
-	
-	//VmaAllocation								vBufferAllocation{ VK_NULL_HANDLE };
-	//VkBuffer									vBuffer{ VK_NULL_HANDLE };
-	AXE_VmaBuffer								vBuffer; // TODO -> save to draw call request (AxVertexShaderDraw), will got error when close app window by X
 
 #if 0 // TODO Shader/Material
 	struct ShaderData {
@@ -92,11 +90,15 @@ private:
 		void _onUpdate_RenderGraph();
 	void _onEndFrame();
 	
-	void _test_LoadAssets();
+	void _initResources();
+	void _destroyResources();
+	VkPipeline _getOrCreatePipeline(const VertexLayout* vertexLayout, RenderPrimitiveType primitive);
 	void _test_WaitForPreviousFrame();
 	
 	void _recreateSwapChain();
 	void _createBackBuffers(const Vec2i& frameSize);
+
+	bool						   _isInitialized = false;
 	
 	AXE_VkDevice*				   _dev = nullptr;
 	AXE_VkSurfaceKHR			   _surface_vk;

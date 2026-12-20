@@ -1,5 +1,6 @@
 #include "RenderDevice.h"
 #include "Renderer.h"
+#include <axe_render/buffer/RenderGpuBuffer.h>
 
 namespace axe {
 
@@ -25,6 +26,19 @@ RenderDevice::RenderDevice(CreateDesc& desc) noexcept
 RenderDevice::~RenderDevice() noexcept {
 	auto* renderer = Renderer::s_instance();
 	renderer->onRenderDeviceDestroy(this);
+}
+
+UPtr<RenderGpuBuffer> RenderDevice::createGpuBuffer(const RenderGpuBuffer_CreateDesc& desc) {
+	auto buf = onCreateGpuBuffer(desc);
+	if (buf) {
+		buf->create(desc);
+	}
+	return buf;
+}
+
+UPtr<RenderGpuBuffer> RenderDevice::onCreateGpuBuffer(const RenderGpuBuffer_CreateDesc& desc) {
+	AXE_ASSERT_NOT_IMPLEMENTED();
+	return nullptr;
 }
 
 } // namespace axe

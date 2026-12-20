@@ -4,13 +4,16 @@
 
 namespace axe {
 
+class EditMesh;
+
 #if 0
 #pragma mark ========= EditMeshUtil ============
 #endif
 struct EditMeshUtil {
 	EditMeshUtil() = delete;
 
-	static void addColors(EditMesh& src, const Color4b& solidColor);
+	static void addVertexColors(EditMesh& src, const Color4b& solidColor);
+	static void addVertexColorsByNormals(EditMesh& src);
 
 	static Span<const u32> subIndices(const EditMesh& src, size_t count, size_t offset = 0);
 	static Span<const Tuple3f> subPos(const EditMesh& src, size_t count, size_t offset = 0);
@@ -18,7 +21,7 @@ struct EditMeshUtil {
 
 
 #if 0
-#pragma mark ========= EditMeshUtil ============
+#pragma mark ========= EditMesh ============
 #endif
 class EditMesh : public NonCopyable {
 	using Util = EditMeshUtil;

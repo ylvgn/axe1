@@ -4,20 +4,28 @@
 namespace axe {
 
 void EditorMainWindow::EventHandler::test_mesh() {
-	AXE_TODO("");
-	{
-		EditMesh editMesh;
+#if 1
+	EditMesh editMesh;
+	WavefrontObjLoader::loadFile(editMesh, "Assets/Mesh/suzanne.obj");
+	EditMeshUtil::addVertexColorsByNormals(editMesh);
+	_renderMesh.create(editMesh);
+#else
+	EditMesh editMesh;
 
-		editMesh.pos.emplace_back(0.0f, 0.5f, 0.0f);
-		editMesh.pos.emplace_back(0.5f, -0.5f, 0.0f);
-		editMesh.pos.emplace_back(-0.5f, -0.5f, 0.0f);
+	editMesh.pos.emplace_back(0.0f, 0.5f, 0.0f);
+	editMesh.pos.emplace_back(0.5f, -0.5f, 0.0f);
+	editMesh.pos.emplace_back(-0.5f, -0.5f, 0.0f);
 
-		editMesh.color.emplace_back(255, 0, 0, 255);
-		editMesh.color.emplace_back(0, 255, 0, 255);
-		editMesh.color.emplace_back(0, 0, 255, 255);
-
-		_renderMesh.create(editMesh);
-	}
+#if 0
+	EditMeshUtil::addVertexColors(editMesh, Color4b::s_Red());
+#else
+	editMesh.color.emplace_back(255, 0, 0, 255);
+	editMesh.color.emplace_back(0, 255, 0, 255);
+	editMesh.color.emplace_back(0, 0, 255, 255);
+#endif
+	
+	_renderMesh.create(editMesh);
+#endif
 }
 
 void EditorMainWindow::EventHandler::onRender(RenderContext& renderContext) {
@@ -42,6 +50,9 @@ void EditorMainWindow::EventHandler::onRender(RenderContext& renderContext) {
 			cmd->vertexLayout = sm.vertexLayout();
 			cmd->vertexBuffer = sm.vertexBuffer();
 			cmd->vertexCount  = sm.vertexCount();
+			cmd->indexType	  = sm.indexType();
+			cmd->indexBuffer  = sm.indexBuffer();
+			cmd->indexCount	  = sm.indexCount();
 		}
 	}
 	_cmdBuf.swapBuffers();

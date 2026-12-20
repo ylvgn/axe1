@@ -12,3 +12,4 @@
 
 #include <axe_render/mesh/EditMesh.h>
 #include <axe_render/mesh/RenderMesh.h>
+#include <axe_render/mesh/WavefrontObjLoader.h>
