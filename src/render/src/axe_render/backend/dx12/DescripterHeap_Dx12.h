@@ -2,7 +2,7 @@
 
 #if AXE_RENDER_HAS_DX12
 
-#include "Common_DX12.h"
+#include "Common_Dx12.h"
 
 namespace axe {
 
@@ -86,24 +86,24 @@ public:
 	decltype(ptr) detach() noexcept { auto o = ptr; ptr = 0; return o; }
 }; // DescriptorHandleImpl
 
-using CpuDescriptorHandle_DX12 = DescriptorHandleImpl<::D3D12_CPU_DESCRIPTOR_HANDLE>;
-using GpuDescriptorHandle_DX12 = DescriptorHandleImpl<::D3D12_GPU_DESCRIPTOR_HANDLE>;
+using CpuDescriptorHandle_Dx12 = DescriptorHandleImpl<::D3D12_CPU_DESCRIPTOR_HANDLE>;
+using GpuDescriptorHandle_Dx12 = DescriptorHandleImpl<::D3D12_GPU_DESCRIPTOR_HANDLE>;
 
-class DescriptorHandle_DX12 {
+class DescriptorHandle_Dx12 {
 public:
-	using CpuHandle = CpuDescriptorHandle_DX12;
-	using GpuHandle = GpuDescriptorHandle_DX12;
+	using CpuHandle = CpuDescriptorHandle_Dx12;
+	using GpuHandle = GpuDescriptorHandle_Dx12;
 
-	DescriptorHandle_DX12() = default;
-	DescriptorHandle_DX12(const CpuHandle::NativeHandle& h) noexcept : cpu(h) {}
-	DescriptorHandle_DX12(const GpuHandle::NativeHandle& h) noexcept : gpu(h) {}
+	DescriptorHandle_Dx12() = default;
+	DescriptorHandle_Dx12(const CpuHandle::NativeHandle& h) noexcept : cpu(h) {}
+	DescriptorHandle_Dx12(const GpuHandle::NativeHandle& h) noexcept : gpu(h) {}
 
 	CpuHandle cpu = {nullptr};
 	GpuHandle gpu = {nullptr};
 
 	operator CpuHandle() const { return cpu; }
 	operator GpuHandle() const { return gpu; }
-}; // DescriptorHandle_DX12
+}; // DescriptorHandle_Dx12
 
 } // namespace axe
 

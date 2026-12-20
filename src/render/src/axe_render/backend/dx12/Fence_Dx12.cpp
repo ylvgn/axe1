@@ -1,15 +1,15 @@
 #if AXE_RENDER_HAS_DX12
 
-#include "Fence_DX12.h"
+#include "Fence_Dx12.h"
 #include "GpuDevice_Dx12.h"
 
 namespace axe  {
 
 #if 0
-#pragma mark ========= Fence_DX12 ============
+#pragma mark ========= Fence_Dx12 ============
 #endif
 
-void Fence_DX12::create(GpuDevice_Dx12* device) {
+void Fence_Dx12::create(GpuDevice_Dx12* device) {
 	AXE_ASSERT(device);
 
 	destroy();
@@ -23,12 +23,12 @@ void Fence_DX12::create(GpuDevice_Dx12* device) {
 	hr = d3dDevice->CreateFence(0, D3D12_FENCE_FLAG_NONE, IID_PPV_ARGS(_d3dFence.ptrForInit()));
 	AXE_DX12_THROWIF_HRESULT_ERROR(hr, d3dDevice);
 
-	_onGpuCompletedEvent = ::CreateEvent(nullptr, false, false, L"DX12 Fence Event");
+	_onGpuCompletedEvent = ::CreateEvent(nullptr, false, false, L"Dx12 Fence Event");
 	if (!_onGpuCompletedEvent)
 		AXE_THROW;
 }
 
-void Fence_DX12::destroy() {
+void Fence_Dx12::destroy() {
 	if (_d3dFence && !onCheckCompleted()) {
 		AXE_THROW;
 	}
@@ -41,7 +41,7 @@ void Fence_DX12::destroy() {
 	}
 }
 
-bool Fence_DX12::onCheckCompleted() {
+bool Fence_Dx12::onCheckCompleted() {
 	if (!_d3dFence)
 		AXE_THROW;
 	return _signaled <= _d3dFence->GetCompletedValue();
@@ -49,9 +49,9 @@ bool Fence_DX12::onCheckCompleted() {
 
 
 #if 0
-#pragma mark ========= FencePool_DX12::Fence ============
+#pragma mark ========= FencePool_Dx12::Fence ============
 #endif
-FencePool_DX12::Fence::Fence(GpuDevice_Dx12& device) noexcept
+FencePool_Dx12::Fence::Fence(GpuDevice_Dx12& device) noexcept
 	: Base(device)
 {
 /*
@@ -62,7 +62,7 @@ FencePool_DX12::Fence::Fence(GpuDevice_Dx12& device) noexcept
 */
 }
 
-void FencePool_DX12::Fence::create(const SrcLoc& srcLoc) {
+void FencePool_Dx12::Fence::create(const SrcLoc& srcLoc) {
 	Base::create(static_cast<GpuDevice_Dx12*>(_device));
 
 #if defined(_DEBUG)
@@ -71,11 +71,11 @@ void FencePool_DX12::Fence::create(const SrcLoc& srcLoc) {
 #endif
 }
 
-bool FencePool_DX12::Fence::_isCpuWaiting() {
+bool FencePool_Dx12::Fence::_isCpuWaiting() {
 	return _signaled > 1;
 }
 
-void FencePool_DX12::Fence::cpuWait() {
+void FencePool_Dx12::Fence::cpuWait() {
 	if (onCheckCompleted()) {
 		return;
 	}
@@ -96,7 +96,7 @@ void FencePool_DX12::Fence::cpuWait() {
 	resetFenceValue();
 }
 
-void FencePool_DX12::Fence::resetFenceValue() {
+void FencePool_Dx12::Fence::resetFenceValue() {
 	if (!onCheckCompleted()) {
 		AXE_ASSERT(false);
 	}
@@ -104,7 +104,7 @@ void FencePool_DX12::Fence::resetFenceValue() {
 	_d3dFence->Signal(0);
 }
 
-void FencePool_DX12::Fence::gpuWait(::ID3D12CommandQueue* d3dCmdQueue) {
+void FencePool_Dx12::Fence::gpuWait(::ID3D12CommandQueue* d3dCmdQueue) {
 	if (_isCpuWaiting()) {
 		return;
 	}
@@ -112,7 +112,7 @@ void FencePool_DX12::Fence::gpuWait(::ID3D12CommandQueue* d3dCmdQueue) {
 	AXE_DX12_THROWIF_HRESULT_ERROR(d3dCmdQueue->Wait(_d3dFence, _signaled));
 }
 
-void FencePool_DX12::Fence::gpuSignal(::ID3D12CommandQueue* d3dCmdQueue) {
+void FencePool_Dx12::Fence::gpuSignal(::ID3D12CommandQueue* d3dCmdQueue) {
 	if (_isCpuWaiting()) {
 		return;
 	}
@@ -120,7 +120,7 @@ void FencePool_DX12::Fence::gpuSignal(::ID3D12CommandQueue* d3dCmdQueue) {
 	AXE_DX12_THROWIF_HRESULT_ERROR(d3dCmdQueue->Signal(_d3dFence, _signaled));
 }
 
-bool FencePool_DX12::Fence::onCheckCompleted() {
+bool FencePool_Dx12::Fence::onCheckCompleted() {
 	if (!_d3dFence)
 		AXE_THROW;
 	return _signaled == 0 || _d3dFence->GetCompletedValue() > 0;
@@ -128,13 +128,13 @@ bool FencePool_DX12::Fence::onCheckCompleted() {
 
 
 #if 0
-#pragma mark ========= FencePool_DX12 ============
+#pragma mark ========= FencePool_Dx12 ============
 #endif
-FencePool_DX12::FencePool_DX12() {
+FencePool_Dx12::FencePool_Dx12() {
 	create(Util::rootDevice());
 }
 
-void FencePool_DX12::create(GpuDevice_Dx12* device) {
+void FencePool_Dx12::create(GpuDevice_Dx12* device) {
 	destroy();
 
 	_device = device;
@@ -147,7 +147,7 @@ void FencePool_DX12::create(GpuDevice_Dx12* device) {
 	}
 }
 
-void FencePool_DX12::destroy() {
+void FencePool_Dx12::destroy() {
 	cpuWaitAll();
 	for (auto i = _runningList.size(); i > 0; --i) {
 		_pushBackToIdle();
@@ -155,7 +155,7 @@ void FencePool_DX12::destroy() {
 	_runningList.clear();
 }
 
-FencePool_DX12::Fence* FencePool_DX12::acquire(const SrcLoc& srcLoc) {
+FencePool_Dx12::Fence* FencePool_Dx12::acquire(const SrcLoc& srcLoc) {
 	auto scopedLock = _mutex.scopedLock();
     if (!_idleList.empty()) {
 		_popBackToRunning();
@@ -165,7 +165,7 @@ FencePool_DX12::Fence* FencePool_DX12::acquire(const SrcLoc& srcLoc) {
 	return _runningList.back().get();
 }
 
-void FencePool_DX12::release(Fence* fence) {
+void FencePool_Dx12::release(Fence* fence) {
 	auto scopedLock = _mutex.scopedLock();
 	auto it	= ::eastl::find(_runningList.begin(), _runningList.end(), fence, [](auto& first, auto& target) {
 		return first.get() == target;
@@ -176,26 +176,26 @@ void FencePool_DX12::release(Fence* fence) {
 	}
 }
 
-void FencePool_DX12::cpuWaitAll() {
+void FencePool_Dx12::cpuWaitAll() {
 	for (auto& fence : _runningList) {
 		fence->cpuWait();
 	}
 }
 
-void FencePool_DX12::_pushBackToIdle() {
+void FencePool_Dx12::_pushBackToIdle() {
 	UPtr<Fence> tmp = AXE_MOVE(_runningList.back());
 	_runningList.pop_back();
 	_idleList.emplace_back(AXE_MOVE(tmp));
 }
 
-void FencePool_DX12::_popBackToRunning() {
+void FencePool_Dx12::_popBackToRunning() {
 	UPtr<Fence> tmp = AXE_MOVE(_idleList.back());
 	_idleList.pop_back();
 	tmp->resetFenceValue();
 	_runningList.emplace_back(AXE_MOVE(tmp));
 }
 
-UPtr<FencePool_DX12::Fence> FencePool_DX12::_ctorNewFence(const SrcLoc& srcLoc){
+UPtr<FencePool_Dx12::Fence> FencePool_Dx12::_ctorNewFence(const SrcLoc& srcLoc){
 	auto f = UPtr<Fence>(new Fence(*_device));
 	f->create(srcLoc);
 	return f;

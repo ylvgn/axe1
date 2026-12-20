@@ -1,11 +1,11 @@
 #if AXE_RENDER_HAS_DX12
 
 #include "GpuDevice_Dx12.h"
-#include "RenderContext_DX12.h"
-#include "Renderer_DX12.h"
-#include "Capabilities_DX12.h"
-#include "GpuBuffer_DX12.h"
-#include "Fence_DX12.h"
+#include "RenderContext_Dx12.h"
+#include "Renderer_Dx12.h"
+#include "Capabilities_Dx12.h"
+#include "GpuBuffer_Dx12.h"
+#include "Fence_Dx12.h"
 
 namespace axe {
 
@@ -14,14 +14,14 @@ GpuDevice_Dx12::GpuDevice_Dx12(CreateDesc& desc)
 {
 	::HRESULT hr;
 
-	auto* renderer	  = Renderer_DX12::s_instance();
+	auto* renderer	  = Renderer_Dx12::s_instance();
 	auto* dxgiFactory = renderer->dxgiFactory();
 
 	if (desc.adapterInfo) {
-		Renderer_DX12::Helper::forEachDXGIAdapter([&](IDXGIAdapter* dxgiAdapter) {
+		Renderer_Dx12::Helper::forEachDXGIAdapter([&](IDXGIAdapter* dxgiAdapter) {
 			::HRESULT hr2;
 
-			ComPtr<DX12_IDXGIAdapter> tmpAdapter;
+			ComPtr<Dx12_IDXGIAdapter> tmpAdapter;
 			hr2 = dxgiAdapter->QueryInterface(IID_PPV_ARGS(tmpAdapter.ptrForInit()));
 			if (!Util::isValid(hr2)) return false;
 
@@ -70,18 +70,18 @@ GpuDevice_Dx12::GpuDevice_Dx12(CreateDesc& desc)
 
 #if AXE_RENDER_DEBUG_LAYER
 	{ // DRED settings persist beyond the interface lifetime
-		ComPtr<DX12_ID3D12DeviceRemovedExtendedDataSettings> dredSettings;
+		ComPtr<Dx12_ID3D12DeviceRemovedExtendedDataSettings> dredSettings;
 		if (SUCCEEDED(DXGIGetDebugInterface1(0, IID_PPV_ARGS(dredSettings.ptrForInit()))))
 		{
 			dredSettings->SetAutoBreadcrumbsEnablement(D3D12_DRED_ENABLEMENT_FORCED_ON);
 			dredSettings->SetPageFaultEnablement(D3D12_DRED_ENABLEMENT_FORCED_ON);
 //			dredSettings->SetBreadcrumbContextEnablement(D3D12_DRED_ENABLEMENT_FORCED_ON); // already removed, it's now automatic when called SetAutoBreadcrumbsEnablement
-			AXE_LOG_WARN("DX12 DRED Enabled");
+			AXE_LOG_WARN("Dx12 DRED Enabled");
 		}
 	}
 #endif
 
-	_capabilities = new Capabilities_DX12(this);
+	_capabilities = new Capabilities_Dx12(this);
 
 #if AXE_RENDER_DEBUG_LAYER
 	ComPtr<ID3D12InfoQueue> pInfoQueue;
@@ -96,7 +96,7 @@ GpuDevice_Dx12::GpuDevice_Dx12(CreateDesc& desc)
 		hr = pInfoQueue->SetBreakOnSeverity(D3D12_MESSAGE_SEVERITY_WARNING, true);
 		AXE_DX12_THROWIF_HRESULT_ERROR(hr, _d3dDevice);
 
-		AXE_LOG_WARN("Enabled DX12 Validation Break on Severity");
+		AXE_LOG_WARN("Enabled Dx12 Validation Break on Severity");
 
 		::D3D12_MESSAGE_ID ignoreIDs[] = {
 			D3D12_MESSAGE_ID_CLEARRENDERTARGETVIEW_MISMATCHINGCLEARVALUE,
@@ -179,7 +179,7 @@ void GpuDevice_Dx12::onD3D12MessageCallback(::D3D12_MESSAGE_CATEGORY category
 				{
 					auto* resource  = reinterpret_cast<::ID3D12Resource*>(address);
 					Callstack<6>	callstack;
-					if (DX12Util::getResourceCallstack(callstack, resource)) {
+					if (Dx12Util::getResourceCallstack(callstack, resource)) {
 						AXE_LOG_WARN("D3D12 Resource Callstack:\n {}\n", callstack.ToString());
 					}
 				}

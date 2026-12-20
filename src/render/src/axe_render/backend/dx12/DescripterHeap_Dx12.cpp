@@ -1,6 +1,6 @@
 #if AXE_RENDER_HAS_DX12
 
-#include "DescripterHeap_DX12.h"
+#include "DescripterHeap_Dx12.h"
 
 namespace axe {
 

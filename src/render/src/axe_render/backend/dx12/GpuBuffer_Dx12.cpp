@@ -1,11 +1,11 @@
-#include "GpuBuffer_DX12.h"
-#include "Renderer_DX12.h"
+#include "GpuBuffer_Dx12.h"
+#include "Renderer_Dx12.h"
 
 #if AXE_RENDER_HAS_DX12
 
 namespace axe {
 
-void GpuBuffer_DX12::onCreate(const CreateDesc& desc)  {
+void GpuBuffer_Dx12::onCreate(const CreateDesc& desc)  {
 	//if (desc.bufferSize <= 0)	AXE_THROW_ERROR("buffer size = 0");
 	//if (desc.stride <= 0)		AXE_THROW_ERROR("stride == 0");
 
@@ -45,15 +45,15 @@ void GpuBuffer_DX12::onCreate(const CreateDesc& desc)  {
 	//	}
 	//}
 
-	//auto* renderer = Renderer_DX12::instance();
+	//auto* renderer = Renderer_Dx12::instance();
 	//auto* dev = renderer->d3dDevice();
 
 	//auto hr = dev->CreateBuffer(&bd, nullptr, _d3dBuf.ptrForInit());
 	//Util::throwIfError(hr);
 }
 
-void GpuBuffer_DX12::onUploadToGpu(ByteSpan data, size_t offset) {
-	/*auto* renderer = Renderer_DX12::instance();
+void GpuBuffer_Dx12::onUploadToGpu(ByteSpan data, size_t offset) {
+	/*auto* renderer = Renderer_Dx12::instance();
 	auto* ctx = renderer->d3dDeviceContext();
 
 	::D3D12_MAPPED_SUBRESOURCE mapped = {};

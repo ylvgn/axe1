@@ -1,16 +1,16 @@
 #if AXE_RENDER_HAS_DX12
 
-#include "SwapChain_DX12.h"
-#include "Renderer_DX12.h"
-#include "RenderContext_DX12.h"
-#include "Capabilities_DX12.h"
+#include "SwapChain_Dx12.h"
+#include "Renderer_Dx12.h"
+#include "RenderContext_Dx12.h"
+#include "Capabilities_Dx12.h"
 
 namespace axe {
 
 #if 0
 #pragma mark ========= Texture2D_GL__Format ============
 #endif
-void SwapChain_DX12__Format::set(MonitorDisplayMode mode) {
+void SwapChain_Dx12__Format::set(MonitorDisplayMode mode) {
 	using SRC = MonitorDisplayMode;
 	switch (mode) {
 		case SRC::SDR:		{ colorSpaceFormat = DXGI_COLOR_SPACE_RGB_FULL_G22_NONE_P709;	 swapChainFormat = DXGI_FORMAT_R8G8B8A8_UNORM; } break;
@@ -23,12 +23,12 @@ void SwapChain_DX12__Format::set(MonitorDisplayMode mode) {
 }
 
 #if 0
-#pragma mark ========= SwapChain_DX12 ============
+#pragma mark ========= SwapChain_Dx12 ============
 #endif
 
-DescriptorHandle_DX12 SwapChain_DX12::d3dRTVHandle() {
-	DescriptorHandle_DX12 h;
-	h.cpu = DescriptorHandle_DX12::CpuHandle(
+DescriptorHandle_Dx12 SwapChain_Dx12::d3dRTVHandle() {
+	DescriptorHandle_Dx12 h;
+	h.cpu = DescriptorHandle_Dx12::CpuHandle(
 		_rtvHeap->GetCPUDescriptorHandleForHeapStart()
 		, _curImageIdx
 		, _rtvDescriptorSize
@@ -36,16 +36,16 @@ DescriptorHandle_DX12 SwapChain_DX12::d3dRTVHandle() {
 	return h;
 }
 
-RenderContext_DX12* SwapChain_DX12::renderContext()
+RenderContext_Dx12* SwapChain_Dx12::renderContext()
 {
-	return static_cast<RenderContext_DX12*>(_renderContext);
+	return static_cast<RenderContext_Dx12*>(_renderContext);
 }
 
-DX12_ID3D12Device* SwapChain_DX12::d3dDevice(){
+Dx12_ID3D12Device* SwapChain_Dx12::d3dDevice(){
 	return renderContext()->d3dDevice();
 }
 
-void SwapChain_DX12::present() {
+void SwapChain_Dx12::present() {
 	auto* device	= _renderContext->device();
 	bool  vsync		= device->vsync();
 	bool hasTearing = device->capabilities()->hasTearing();
@@ -63,11 +63,11 @@ void SwapChain_DX12::present() {
 #endif
 }
 
-void SwapChain_DX12::destroy() {
+void SwapChain_Dx12::destroy() {
 	AXE_TODO("");
 }
 
-void SwapChain_DX12::OnResizeOrMove(const Vec2i& newSize) {
+void SwapChain_Dx12::OnResizeOrMove(const Vec2i& newSize) {
 	if (/* desiredFormat != _format ||*/ _frameBufferSize != newSize) {
 		_frameBufferSize = newSize;
 
@@ -88,12 +88,12 @@ void SwapChain_DX12::OnResizeOrMove(const Vec2i& newSize) {
 	}
 }
 
-bool SwapChain_DX12::_isDisplaySupportsHDR() const {
+bool SwapChain_Dx12::_isDisplaySupportsHDR() const {
 	AXE_TODO("get this info from adapter. and maybe use HWND to get HMonitor then found out cur swap chain is using which monitor");
 	return false;
 }
 
-void SwapChain_DX12::create(RenderContext_DX12* context) {
+void SwapChain_Dx12::create(RenderContext_Dx12* context) {
 	AXE_ASSERT(context);
 
 	destroy();
@@ -148,20 +148,20 @@ void SwapChain_DX12::create(RenderContext_DX12* context) {
 	_createRenderTargetView();
 }
 
-void SwapChain_DX12::_releaseRenderTargetView() {
+void SwapChain_Dx12::_releaseRenderTargetView() {
 	for (::UINT i = 0; i < kFrameBufferCount; ++i) {
 		_renderTargets[i].reset(nullptr);
 	}
 }
 
-void SwapChain_DX12::_createRenderTargetView() {
+void SwapChain_Dx12::_createRenderTargetView() {
 	_releaseRenderTargetView();
 
 	::HRESULT hr;
 	auto* d3d12Device = d3dDevice();
 
 	// Create frame resources.
-	DescriptorHandle_DX12 rtvHandle(_rtvHeap->GetCPUDescriptorHandleForHeapStart());
+	DescriptorHandle_Dx12 rtvHandle(_rtvHeap->GetCPUDescriptorHandleForHeapStart());
 
 	// Create a RTV for each frame.
 	for (::UINT i = 0; i < kFrameBufferCount; ++i) {
@@ -175,7 +175,7 @@ void SwapChain_DX12::_createRenderTargetView() {
 	_refreshCurImageIndex();
 }
 
-void SwapChain_DX12::_refreshCurImageIndex() {
+void SwapChain_Dx12::_refreshCurImageIndex() {
 	_curImageIdx = _d3dSwapChain->GetCurrentBackBufferIndex();
 }
 

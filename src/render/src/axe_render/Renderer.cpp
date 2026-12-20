@@ -1,7 +1,7 @@
 #include "Renderer.h"
 #include "GpuDevice.h"
 
-#include "backend/dx12/Renderer_DX12.h"
+#include "backend/dx12/Renderer_Dx12.h"
 #include "backend/vk/Renderer_Vk.h"
 
 namespace axe {
@@ -26,7 +26,7 @@ Renderer* Renderer::s_create(const CreateDesc& desc) {
 	switch (desc.api)
 	{
 		#if AXE_RENDER_HAS_DX12
-			case RendererApi::Dx12: p = new Renderer_DX12(desc); break;
+			case RendererApi::Dx12: p = new Renderer_Dx12(desc); break;
 		#endif
 		#if AXE_RENDER_HAS_VK
 			case RendererApi::Vk:	p = new Renderer_Vk(desc); break;

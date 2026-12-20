@@ -3,18 +3,18 @@
 #if AXE_RENDER_HAS_DX12
 
 #include <axe_render/GpuDevice.h>
-#include "Common_DX12.h"
+#include "Common_Dx12.h"
 
 namespace axe {
 
 class GpuDevice_Dx12 : public GpuDevice {
 	AXE_RTTI_INFO(GpuDevice_Dx12, GpuDevice)
-	using Util = DX12Util;
+	using Util = Dx12Util;
 public:
 	GpuDevice_Dx12(CreateDesc& desc);
 
-	DX12_IDXGIDevice*	dxgiDevice()	{ return _dxgiDevice; }
-	DX12_ID3D12Device*	d3dDevice()		{ return _d3dDevice; }
+	Dx12_IDXGIDevice*	dxgiDevice()	{ return _dxgiDevice; }
+	Dx12_ID3D12Device*	d3dDevice()		{ return _d3dDevice; }
 
 private:
 	static void s_D3D12MessageFunc(::D3D12_MESSAGE_CATEGORY Category
@@ -32,10 +32,10 @@ private:
 							  , ::D3D12_MESSAGE_ID id
 							  , StrView description);
 
-	ComPtr<DX12_IDXGIAdapter> _dxgiAdapter;
-	ComPtr<DX12_IDXGIDevice>  _dxgiDevice;
+	ComPtr<Dx12_IDXGIAdapter> _dxgiAdapter;
+	ComPtr<Dx12_IDXGIDevice>  _dxgiDevice;
 
-	ComPtr<DX12_ID3D12Device> _d3dDevice;
+	ComPtr<Dx12_ID3D12Device> _d3dDevice;
 }; // GpuDevice_Dx12
 
 } // namespace axe

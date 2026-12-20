@@ -31,52 +31,52 @@
 
 #define AXE_DX12_THROWIF_HRESULT_ERROR_SELECT(COUNT) AXE_DX12_THROWIF_HRESULT_ERROR_##COUNT
 #define AXE_DX12_THROWIF_HRESULT_ERROR_1(hRESULT)				 do{ auto _axe_tmp_hr = (hRESULT); if (FAILED(_axe_tmp_hr)) { throw ::axe::Error_Win32_HRESULT_String(AXE_LOC, _axe_tmp_hr);				} } while(false)
-#define AXE_DX12_THROWIF_HRESULT_ERROR_2(hRESULT, pID3D12Device) do{ auto _axe_tmp_hr = (hRESULT); if (FAILED(_axe_tmp_hr)) { throw ::axe::Error_DX12_HRESULT_String(AXE_LOC, _axe_tmp_hr, pID3D12Device);	} } while(false)
+#define AXE_DX12_THROWIF_HRESULT_ERROR_2(hRESULT, pID3D12Device) do{ auto _axe_tmp_hr = (hRESULT); if (FAILED(_axe_tmp_hr)) { throw ::axe::Error_Dx12_HRESULT_String(AXE_LOC, _axe_tmp_hr, pID3D12Device);	} } while(false)
 #define AXE_DX12_THROWIF_HRESULT_ERROR(...) AXE_IDENTITY(AXE_CALL(AXE_DX12_THROWIF_HRESULT_ERROR_SELECT, AXE_VA_ARGS_COUNT(__VA_ARGS__)(__VA_ARGS__)))
 
 namespace axe {
 
 #if AXE_RENDER_DEBUG_LAYER
-	using DX12_IDXGIDebug							= IDXGIDebug1;
-	using DX12_ID3D12Debug							= ID3D12Debug1; // ID3D12Debug6
-	using DX12_ID3D12InfoQueue						= ID3D12InfoQueue;
+	using Dx12_IDXGIDebug							= IDXGIDebug1;
+	using Dx12_ID3D12Debug							= ID3D12Debug1; // ID3D12Debug6
+	using Dx12_ID3D12InfoQueue						= ID3D12InfoQueue;
 #endif
 
-using DX12_IDXGIAdapter								= IDXGIAdapter4;
-using DX12_IDXGIDevice								= IDXGIDevice;
-using DX12_IDXGIFactory								= IDXGIFactory7; // use IDXGIFactory4 or newer
-using DX12_IDXGIOutput								= IDXGIOutput6;
-using DX12_IDXGISwapChain							= IDXGISwapChain4;
+using Dx12_IDXGIAdapter								= IDXGIAdapter4;
+using Dx12_IDXGIDevice								= IDXGIDevice;
+using Dx12_IDXGIFactory								= IDXGIFactory7; // use IDXGIFactory4 or newer
+using Dx12_IDXGIOutput								= IDXGIOutput6;
+using Dx12_IDXGISwapChain							= IDXGISwapChain4;
 
-using DX12_ID3D12CommandQueue						= ID3D12CommandQueue;
-using DX12_ID3D12Device								= ID3D12Device5;
-using DX12_ID3D12DeviceRemovedExtendedDataSettings	= ID3D12DeviceRemovedExtendedDataSettings1;
-using DX12_ID3D12Fence								= ID3D12Fence1;
-using DX12_ID3D12GraphicsCommandList				= ID3D12GraphicsCommandList7; // ID3D12GraphicsCommandList10
-using DX12_ID3D12Resource							= ID3D12Resource2;
-using DX12_ID3D12DescriptorHeap						= ID3D12DescriptorHeap;
+using Dx12_ID3D12CommandQueue						= ID3D12CommandQueue;
+using Dx12_ID3D12Device								= ID3D12Device5;
+using Dx12_ID3D12DeviceRemovedExtendedDataSettings	= ID3D12DeviceRemovedExtendedDataSettings1;
+using Dx12_ID3D12Fence								= ID3D12Fence1;
+using Dx12_ID3D12GraphicsCommandList				= ID3D12GraphicsCommandList7; // ID3D12GraphicsCommandList10
+using Dx12_ID3D12Resource							= ID3D12Resource2;
+using Dx12_ID3D12DescriptorHeap						= ID3D12DescriptorHeap;
 
-class CommandQueue_DX12;
-class RenderContext_DX12;
-class Capabilities_DX12;
+class CommandQueue_Dx12;
+class RenderContext_Dx12;
+class Capabilities_Dx12;
 class GpuDevice_Dx12;
-class DescriptorHandle_DX12;
-class Fence_DX12;
-class GpuBuffer_DX12;
-class Renderer_DX12;
-class SwapChain_DX12;
+class DescriptorHandle_Dx12;
+class Fence_Dx12;
+class GpuBuffer_Dx12;
+class Renderer_Dx12;
+class SwapChain_Dx12;
 
 
 #if 0
-#pragma mark ========= DX12Util ============
+#pragma mark ========= Dx12Util ============
 #endif
-class DX12Util {
+class Dx12Util {
 public:
 	static bool isValid		  (::HRESULT hr);
 	static void warningIfError(::HRESULT hr);
 
-	static Renderer_DX12*		renderer();
-	static DX12_IDXGIFactory*	dxgiFactory();
+	static Renderer_Dx12*		renderer();
+	static Dx12_IDXGIFactory*	dxgiFactory();
 	static GpuDevice_Dx12*			rootDevice();
 
 	static void convert(Rect2f& o, const ::D3D12_RECT& i) {
@@ -130,11 +130,11 @@ private:
 		return FAILED(hr); // if got error, return true
 	}
 };
-AXE_STATIC_ASSERT_NO_MEMBER_CLASS(DX12Util);
+AXE_STATIC_ASSERT_NO_MEMBER_CLASS(Dx12Util);
 
 
 inline
-bool DX12Util::isValid(::HRESULT hr) {
+bool Dx12Util::isValid(::HRESULT hr) {
 	if (_checkError(hr))
 	{
 		warningIfError(hr);
@@ -144,14 +144,14 @@ bool DX12Util::isValid(::HRESULT hr) {
 }
 
 inline
-void DX12Util::warningIfError(::HRESULT hr) {
+void Dx12Util::warningIfError(::HRESULT hr) {
 	if (_checkError(hr)) {
 		AXE_LOG_WARN("HRESULT(0x{:0X}): {}", hr, Win32_HRESULT_String(hr));
 	}
 }
 
 inline
-::D3D12_PRIMITIVE_TOPOLOGY DX12Util::getDxPrimitiveTopology(RenderPrimitiveType t) {
+::D3D12_PRIMITIVE_TOPOLOGY Dx12Util::getDxPrimitiveTopology(RenderPrimitiveType t) {
 	using SRC = RenderPrimitiveType;
 	switch (t) {
 		case SRC::Points:		return D3D_PRIMITIVE_TOPOLOGY_POINTLIST;
@@ -164,7 +164,7 @@ inline
 }
 
 inline
-::DXGI_FORMAT DX12Util::getDxColorType(ColorType type) {
+::DXGI_FORMAT Dx12Util::getDxColorType(ColorType type) {
 	using SRC = ColorType;
 	switch (type) {
 //		case SRC::HSBAf: return DXGI_FORMAT_R32G32B32A32_FLOAT;
@@ -195,7 +195,7 @@ inline
 }
 
 inline
-::DXGI_FORMAT DX12Util::getDxDataType(RenderDataType type) {
+::DXGI_FORMAT Dx12Util::getDxDataType(RenderDataType type) {
 	using SRC = RenderDataType;
 	switch (type) {
 		case SRC::UInt8:		return DXGI_FORMAT_R8_UNORM; break;
@@ -219,13 +219,13 @@ inline
 }
 
 #if 0
-#pragma mark ========= DX12_HRESULT_String ============
+#pragma mark ========= Dx12_HRESULT_String ============
 #endif
-class DX12_HRESULT_String {
-	using This = DX12_HRESULT_String;
-	using Util = DX12Util;
+class Dx12_HRESULT_String {
+	using This = Dx12_HRESULT_String;
+	using Util = Dx12Util;
 public:
-	DX12_HRESULT_String(::HRESULT hr, ::ID3D12Device* pDevice);
+	Dx12_HRESULT_String(::HRESULT hr, ::ID3D12Device* pDevice);
 
 	StrView		strView() const	{ return _str; }
 	operator	StrView() const	{ return strView(); }
@@ -233,25 +233,25 @@ public:
 	void onFormat(fmt::format_context& ctx) const;
 private:
 	String_<1024> _str;
-}; // DX12_HRESULT_String
-AXE_FORMATTER(DX12_HRESULT_String)
+}; // Dx12_HRESULT_String
+AXE_FORMATTER(Dx12_HRESULT_String)
 
 
 #if 0
-#pragma mark ========= Error_DX12_HRESULT_String ============
+#pragma mark ========= Error_Dx12_HRESULT_String ============
 #endif
-class Error_DX12_HRESULT_String : public Error {
-	using This = Error_DX12_HRESULT_String;
+class Error_Dx12_HRESULT_String : public Error {
+	using This = Error_Dx12_HRESULT_String;
 	using Base = Error;
 public:
-	explicit Error_DX12_HRESULT_String(const SrcLoc& loc, ::HRESULT hr, ::ID3D12Device* pDevice) {
+	explicit Error_Dx12_HRESULT_String(const SrcLoc& loc, ::HRESULT hr, ::ID3D12Device* pDevice) {
 		_loc = loc;
-		DX12_HRESULT_String s(hr, pDevice);
+		Dx12_HRESULT_String s(hr, pDevice);
 		FmtTo(_msg, "HRESULT Error(0x{:0X}): {}", hr, s);
 		Base::_assert();
 	}
-}; // Error_DX12_HRESULT_String
-AXE_FORMATTER(Error_DX12_HRESULT_String)
+}; // Error_Dx12_HRESULT_String
+AXE_FORMATTER(Error_Dx12_HRESULT_String)
 
 } // namespace axe
 
@@ -261,7 +261,7 @@ struct fmt::formatter<::LUID> {
 	static auto parse(fmt::format_parse_context& ctx) { return ctx.begin(); }
 	static auto format(const ::LUID& v, fmt::format_context& ctx) {
 		::axe::i64 combine;
-		::axe::DX12Util::convert(combine, v);
+		::axe::Dx12Util::convert(combine, v);
 		return fmt::format_to(ctx.out(), "{}(HighPart: {}, LowPart: {})", combine, v.HighPart, v.LowPart);
 	}
 };

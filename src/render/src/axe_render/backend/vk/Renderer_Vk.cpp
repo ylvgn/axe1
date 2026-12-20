@@ -5,7 +5,7 @@
 
 namespace axe {
 
-AXE_RenderObject_LIST(AXE_RenderSystem_NewObjectImp, Vk, override)
+AXE_RenderObject_LIST(AXE_RenderSystem_NewObjectImpl, Vk, override)
 
 Renderer_Vk::Renderer_Vk(const CreateDesc& desc)
 	: Base(desc)

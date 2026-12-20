@@ -3,27 +3,27 @@
 #if AXE_RENDER_HAS_DX12
 
 #include <axe_render/Renderer.h>
-#include "Common_DX12.h"
+#include "Common_Dx12.h"
 
 namespace axe {
 
-class Renderer_DX12 : public Renderer {
-	AXE_RTTI_INFO(Renderer_DX12, Renderer)
-	using Util = DX12Util;
+class Renderer_Dx12 : public Renderer {
+	AXE_RTTI_INFO(Renderer_Dx12, Renderer)
+	using Util = Dx12Util;
 public:
 	AXE_DOWNCAST_GET_INSTANCE()
 
-	Renderer_DX12(const CreateDesc& desc);
+	Renderer_Dx12(const CreateDesc& desc);
 
-	static DX12_ID3D12Device* s_d3dDevice() { auto* t = s_instance(); return t ? t->d3dDevice(0) : nullptr; }
+	static Dx12_ID3D12Device* s_d3dDevice() { auto* t = s_instance(); return t ? t->d3dDevice(0) : nullptr; }
 
 	virtual GpuDevice* onCreateGpuDevice(GpuDevice_CreateDesc& desc) final;
 
 	GpuDevice_Dx12*	   findDevice(int i) const;
 	Span<GpuDevice_Dx12*> devices();
 
-	DX12_IDXGIFactory* dxgiFactory() { return _dxgiFactory; }
-	DX12_ID3D12Device* d3dDevice(int i = 0);
+	Dx12_IDXGIFactory* dxgiFactory() { return _dxgiFactory; }
+	Dx12_ID3D12Device* d3dDevice(int i = 0);
 
 	struct Helper {
 		Helper() = delete;
@@ -38,10 +38,10 @@ public:
 	void setSyncCommandQueueValidation(bool isEnable);
 
 #if AXE_RENDER_DEBUG_LAYER
-	DX12_ID3D12Debug*  d3dDebug() { return _d3dDebug; }
+	Dx12_ID3D12Debug*  d3dDebug() { return _d3dDebug; }
 #endif
 protected:
-	AXE_RenderObject_LIST(AXE_RenderSystem_NewObject, DX12, override)
+	AXE_RenderObject_LIST(AXE_RenderSystem_NewObject, Dx12, override)
 private:
 #if AXE_RENDER_DEBUG_LAYER
 	struct LiveObjectReporter
@@ -53,11 +53,11 @@ private:
 
 	void _getHardwareAdapterBasicInfo();
 
-	ComPtr<DX12_IDXGIFactory> _dxgiFactory;
+	ComPtr<Dx12_IDXGIFactory> _dxgiFactory;
 #if AXE_RENDER_DEBUG_LAYER
-	ComPtr<DX12_ID3D12Debug>  _d3dDebug;
+	ComPtr<Dx12_ID3D12Debug>  _d3dDebug;
 #endif
-}; // Renderer_DX12
+}; // Renderer_Dx12
 
 } // namespace axe
 

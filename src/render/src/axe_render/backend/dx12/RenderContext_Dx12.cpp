@@ -1,24 +1,24 @@
 #if AXE_RENDER_HAS_DX12
 
-#include "RenderContext_DX12.h"
+#include "RenderContext_Dx12.h"
 #include "GpuDevice_Dx12.h"
-#include "Renderer_DX12.h"
+#include "Renderer_Dx12.h"
 
 #include <axe_render/vertex/Vertex.h>
 #include <axe_render/command/RenderCommand.h>
-#include "SwapChain_DX12.h"
+#include "SwapChain_Dx12.h"
 
 namespace axe {
 
-DX12_ID3D12Device* RenderContext_DX12::d3dDevice() {
+Dx12_ID3D12Device* RenderContext_Dx12::d3dDevice() {
 	return renderDevice()->d3dDevice();
 }
 
-GpuDevice_Dx12* RenderContext_DX12::renderDevice() {
+GpuDevice_Dx12* RenderContext_Dx12::renderDevice() {
 	return static_cast<GpuDevice_Dx12*>(_device);
 }
 
-RenderContext_DX12::RenderContext_DX12(GpuDevice& device, const CreateDesc& desc)
+RenderContext_Dx12::RenderContext_Dx12(GpuDevice& device, const CreateDesc& desc)
 	: Base(device, desc)
 {
 	::HRESULT hr;
@@ -46,7 +46,7 @@ RenderContext_DX12::RenderContext_DX12(GpuDevice& device, const CreateDesc& desc
 #endif
 	}
 
-	_swapChain.reset(new SwapChain_DX12());
+	_swapChain.reset(new SwapChain_Dx12());
 	_swapChain->create(this);
 
 	{ // disable alt+enter
@@ -70,7 +70,7 @@ RenderContext_DX12::RenderContext_DX12(GpuDevice& device, const CreateDesc& desc
 	AXE_DX12_THROWIF_HRESULT_ERROR(hr, d3d12Device);
 }
 
-void RenderContext_DX12::_test_LoadAssets() {
+void RenderContext_Dx12::_test_LoadAssets() {
 	using VertexT = VertexT_Color<Color4f, 1, Vertex_Pos>;
 
 	::HRESULT hr;
@@ -210,7 +210,7 @@ void RenderContext_DX12::_test_LoadAssets() {
 	}
 }
 
-void RenderContext_DX12::onBeginRender() {
+void RenderContext_Dx12::onBeginRender() {
 	AXE_RUN_ONCE(_test_LoadAssets());
 
 	::HRESULT hr;
@@ -240,7 +240,7 @@ void RenderContext_DX12::onBeginRender() {
 	m_commandList->OMSetRenderTargets(1, &rtvHandle, FALSE, nullptr);
 }
 
-void RenderContext_DX12::_test_WaitForPreviousFrame() {
+void RenderContext_Dx12::_test_WaitForPreviousFrame() {
 	::HRESULT hr;
 	auto* d3d12Device = d3dDevice();
 
@@ -264,16 +264,16 @@ void RenderContext_DX12::_test_WaitForPreviousFrame() {
 	}
 }
 
-void RenderContext_DX12::onSetSwapChainFrameBufferSize(const Vec2i& newSize) {
+void RenderContext_Dx12::onSetSwapChainFrameBufferSize(const Vec2i& newSize) {
 	Base::onSetSwapChainFrameBufferSize(newSize);
 	_swapChain->OnResizeOrMove(newSize);
 }
 
-void RenderContext_DX12::onCommit(RenderCommandBuffer& cmdBuf) {
+void RenderContext_Dx12::onCommit(RenderCommandBuffer& cmdBuf) {
 	_dispatch(this, cmdBuf);
 }
 
-void RenderContext_DX12::onCmd_SetViewport(RenderCommand_SetViewport& cmd) {
+void RenderContext_Dx12::onCmd_SetViewport(RenderCommand_SetViewport& cmd) {
 	auto& rect = cmd.rect;
 
 	::D3D12_VIEWPORT viewport = {};
@@ -286,7 +286,7 @@ void RenderContext_DX12::onCmd_SetViewport(RenderCommand_SetViewport& cmd) {
 	m_commandList->RSSetViewports(1, &viewport);
 }
 
-void RenderContext_DX12::onCmd_SetScissorRect(RenderCommand_SetScissorRect& cmd) {
+void RenderContext_Dx12::onCmd_SetScissorRect(RenderCommand_SetScissorRect& cmd) {
 	auto& rect = cmd.rect;
 
 	::D3D12_RECT scissorRect = {};
@@ -299,7 +299,7 @@ void RenderContext_DX12::onCmd_SetScissorRect(RenderCommand_SetScissorRect& cmd)
 	m_commandList->RSSetScissorRects(1, &scissorRect);
 }
 
-void RenderContext_DX12::onCmd_ClearFrameBuffers(RenderCommand_ClearFrameBuffers& cmd) {
+void RenderContext_Dx12::onCmd_ClearFrameBuffers(RenderCommand_ClearFrameBuffers& cmd) {
 	// clear back buffer(color buffer)
 	if (cmd.color.has_value()) {
 		auto rtvHandle = _swapChain->d3dRTVHandle();
@@ -314,7 +314,7 @@ void RenderContext_DX12::onCmd_ClearFrameBuffers(RenderCommand_ClearFrameBuffers
 #endif
 }
 
-void RenderContext_DX12::onCmd_SwapBuffers(RenderCommand_SwapBuffers& cmd) {
+void RenderContext_Dx12::onCmd_SwapBuffers(RenderCommand_SwapBuffers& cmd) {
 	::HRESULT hr;
 	auto*	  d3d12Device = d3dDevice();
 
@@ -332,7 +332,7 @@ void RenderContext_DX12::onCmd_SwapBuffers(RenderCommand_SwapBuffers& cmd) {
 
 #if 0 // TODO
 	{
-		auto* fence = ax_type_cast_debug<axDX12Fence>(dispatcher.renderRequest->completedFence());
+		auto* fence = ax_type_cast_debug<axDx12Fence>(dispatcher.renderRequest->completedFence());
 		fence->addToGpu(dispatcher.cmdQueue);
 	}
 #endif
@@ -341,15 +341,15 @@ void RenderContext_DX12::onCmd_SwapBuffers(RenderCommand_SwapBuffers& cmd) {
 	_swapChain->present();
 }
 
-void RenderContext_DX12::onCmd_DrawCall(RenderCommand_DrawCall& cmd) {
-	m_commandList->IASetPrimitiveTopology(DX12Util::getDxPrimitiveTopology(cmd.primitive));
+void RenderContext_Dx12::onCmd_DrawCall(RenderCommand_DrawCall& cmd) {
+	m_commandList->IASetPrimitiveTopology(Dx12Util::getDxPrimitiveTopology(cmd.primitive));
 
 	AXE_TODO("draw vertex buffer");
 	m_commandList->IASetVertexBuffers(0, 1, &m_vertexBufferView);
 	m_commandList->DrawInstanced(3, 1, 0, 0);
 }
 
-void RenderContext_DX12::onEndRender() {
+void RenderContext_Dx12::onEndRender() {
 	_test_WaitForPreviousFrame();
 }
 

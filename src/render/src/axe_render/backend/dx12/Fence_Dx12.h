@@ -3,44 +3,44 @@
 #if AXE_RENDER_HAS_DX12
 
 #include <axe_render/synchronized/RenderFence.h>
-#include "Common_DX12.h"
+#include "Common_Dx12.h"
 
 namespace axe {
 
 #if 0
-#pragma mark ========= Fence_DX12 ============
+#pragma mark ========= Fence_Dx12 ============
 #endif
 
-class Fence_DX12 : public RenderFence {
-	AXE_RTTI_INFO(Fence_DX12, RenderFence)
-	using Util = DX12Util;
+class Fence_Dx12 : public RenderFence {
+	AXE_RTTI_INFO(Fence_Dx12, RenderFence)
+	using Util = Dx12Util;
 public:
 	using Base::Base;
 
-	~Fence_DX12() { destroy(); }
+	~Fence_Dx12() { destroy(); }
 
 	virtual bool onCheckCompleted() override;
 
 	void create(GpuDevice_Dx12* device);
 	void destroy();
 
-	DX12_ID3D12Fence* d3dFence() { return _d3dFence; }
+	Dx12_ID3D12Fence* d3dFence() { return _d3dFence; }
 protected:
-	ComPtr<DX12_ID3D12Fence> _d3dFence;
+	ComPtr<Dx12_ID3D12Fence> _d3dFence;
 	::HANDLE				 _onGpuCompletedEvent;
-}; // Fence_DX12
+}; // Fence_Dx12
 
 
 #if 0
-#pragma mark ========= FencePool_DX12 ============
+#pragma mark ========= FencePool_Dx12 ============
 #endif
-class FencePool_DX12 : public NonCopyable {
-	using Util = DX12Util;
+class FencePool_Dx12 : public NonCopyable {
+	using Util = Dx12Util;
 public:
-	class Fence : public Fence_DX12 {
-		AXE_RTTI_INFO(Fence, Fence_DX12)
-		using Util = DX12Util;
-	friend class FencePool_DX12;
+	class Fence : public Fence_Dx12 {
+		AXE_RTTI_INFO(Fence, Fence_Dx12)
+		using Util = Dx12Util;
+	friend class FencePool_Dx12;
 	public:
 		void create(const SrcLoc& srcLoc);
 
@@ -58,9 +58,9 @@ public:
 		bool _isCpuWaiting();
 	}; // Fence
 
-	FencePool_DX12();
+	FencePool_Dx12();
 
-    ~FencePool_DX12() { destroy(); }
+    ~FencePool_Dx12() { destroy(); }
 
     void create(GpuDevice_Dx12* device);
 	void destroy();
@@ -79,7 +79,7 @@ private:
 	Vector< UPtr<Fence>, 4> _idleList;
 	Vector< UPtr<Fence>, 4> _runningList;
     Mutex		   _mutex;
-}; // FencePool_DX12
+}; // FencePool_Dx12
 
 } // namespace axe
 

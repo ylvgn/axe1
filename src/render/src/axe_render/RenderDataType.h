@@ -47,10 +47,10 @@ AXE_ENUM_CLASS(RenderPrimitiveType, u8)
 	E(None							,) \
 	E(Depth_UNorm16					,) \
 	E(Depth_Float32					,) \
-	/* E(Depth_UNorm16_Stencil_UInt8,) - no in DX12 */  \
+	/* E(Depth_UNorm16_Stencil_UInt8,) - no in Dx12 */  \
 	E(Depth_UNorm24_Stencil_UInt8	,) \
 	E(Depth_Float32_Stencil_UInt8	,) \
-	/* E(Stencil_UInt8				,) - no in DX12 */ \
+	/* E(Stencil_UInt8				,) - no in Dx12 */ \
 //----
 AXE_ENUM_CLASS(RenderDepthType, u8)
 
@@ -475,5 +475,26 @@ template<> static constexpr RenderDataType RenderDataTypeUtil::get<RenderFloat32
 template<> static constexpr RenderDataType RenderDataTypeUtil::get<RenderFloat64x2Array>() { return DataType::Float64x2Array; }
 template<> static constexpr RenderDataType RenderDataTypeUtil::get<RenderFloat64x3Array>() { return DataType::Float64x3Array; }
 template<> static constexpr RenderDataType RenderDataTypeUtil::get<RenderFloat64x4Array>() { return DataType::Float64x4Array; }
+
+
+class RenderPassDepthAttachmentDesc {
+public:
+	RenderDepthType    depthType    = RenderDepthType::Depth_UNorm24_Stencil_UInt8;
+	RenderBufferLoadOp loadOp       = RenderBufferLoadOp::Clear;
+	f32                clearDepth   = /*ProjectionDesc().isReverseZ*/ true ? 0.0f : 1.0f;
+	u32                clearStencil = 0;
+	
+	AXE_INLINE bool isEnabled() const { return depthType != RenderDepthType::None; }
+	AXE_INLINE explicit operator bool() const { return isEnabled(); }
+	
+	bool operator==(const RenderPassDepthAttachmentDesc& r) const {
+		AXE_GCC_WARNING_PUSH_AND_DISABLE("-Wfloat-equal")
+		return depthType	== r.depthType
+			&& loadOp		== r.loadOp
+			&& clearDepth	== r.clearDepth
+			&& clearStencil	== r.clearStencil;
+		AXE_GCC_WARNING_POP()
+	}
+};
 
 } // namespace axe

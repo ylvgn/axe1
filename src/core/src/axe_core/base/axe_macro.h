@@ -422,7 +422,7 @@ public: \
 	AXE_NODISCARD virtual UPtr<OBJ> new##OBJ(/*const MemAllocRequest& req,*/ const OBJ##_CreateDesc& desc, int deviceIndex = 0) SUFFIX; \
 //----
 
-#define AXE_RenderSystem_NewObjectImp(OBJ, API, SUFFIX) \
+#define AXE_RenderSystem_NewObjectImpl(OBJ, API, SUFFIX) \
 	UPtr<OBJ> Renderer_##API::new##OBJ(/*const MemAllocRequest& req,*/ const OBJ##_CreateDesc& desc, int deviceIndex /*= 0*/) { \
 		using OBJ_API_T = typename OBJ##_##API; \
 		auto* device = findDevice(deviceIndex); \

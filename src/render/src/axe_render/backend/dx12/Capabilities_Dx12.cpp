@@ -1,11 +1,11 @@
 #if AXE_RENDER_HAS_DX12
 
-#include "Capabilities_DX12.h"
+#include "Capabilities_Dx12.h"
 #include "GpuDevice_Dx12.h"
 
 namespace axe {
 
-Capabilities_DX12::Capabilities_DX12(GpuDevice_Dx12* device) {
+Capabilities_Dx12::Capabilities_Dx12(GpuDevice_Dx12* device) {
 	auto* d3dFactory = Util::dxgiFactory();
 	{
 		_checkTearing(d3dFactory);
@@ -47,7 +47,7 @@ Capabilities_DX12::Capabilities_DX12(GpuDevice_Dx12* device) {
 	}
 }
 
-void Capabilities_DX12::_checkTearing(DX12_IDXGIFactory* dxgiFactory) {
+void Capabilities_Dx12::_checkTearing(Dx12_IDXGIFactory* dxgiFactory) {
 	::HRESULT hr;
 	::BOOL	  allowTearingFlag = FALSE;
 
@@ -58,63 +58,63 @@ void Capabilities_DX12::_checkTearing(DX12_IDXGIFactory* dxgiFactory) {
 	_info.hasTearing = static_cast<bool>(allowTearingFlag);
 }
 
-void Capabilities_DX12::_queryOptions(DX12_ID3D12Device* d3dDevice) {
+void Capabilities_Dx12::_queryOptions(Dx12_ID3D12Device* d3dDevice) {
 	::D3D12_FEATURE_DATA_D3D12_OPTIONS op = {};
 	s_checkFeatureSupport(d3dDevice, D3D12_FEATURE_D3D12_OPTIONS, op);
 
 	_info.shaderHasFloat64 = op.DoublePrecisionFloatShaderOps;
 }
 
-void Capabilities_DX12::_queryOptions1(DX12_ID3D12Device* d3dDevice) {
+void Capabilities_Dx12::_queryOptions1(Dx12_ID3D12Device* d3dDevice) {
 	::D3D12_FEATURE_DATA_D3D12_OPTIONS1 op = {};
 	s_checkFeatureSupport(d3dDevice, D3D12_FEATURE_D3D12_OPTIONS1, op);
 
 	AXE_UNUSED(op);
 }
 
-void Capabilities_DX12::_queryOptions2(DX12_ID3D12Device* d3dDevice) {
+void Capabilities_Dx12::_queryOptions2(Dx12_ID3D12Device* d3dDevice) {
 	::D3D12_FEATURE_DATA_D3D12_OPTIONS2 op = {};
 	s_checkFeatureSupport(d3dDevice, D3D12_FEATURE_D3D12_OPTIONS2, op);
 
 	AXE_UNUSED(op);
 }
 
-void Capabilities_DX12::_queryOptions3(DX12_ID3D12Device* d3dDevice) {
+void Capabilities_Dx12::_queryOptions3(Dx12_ID3D12Device* d3dDevice) {
 	::D3D12_FEATURE_DATA_D3D12_OPTIONS3 op = {};
 	s_checkFeatureSupport(d3dDevice, D3D12_FEATURE_D3D12_OPTIONS3, op);
 
 	AXE_UNUSED(op);
 }
 
-void Capabilities_DX12::_queryOptions4(DX12_ID3D12Device* d3dDevice) {
+void Capabilities_Dx12::_queryOptions4(Dx12_ID3D12Device* d3dDevice) {
 	::D3D12_FEATURE_DATA_D3D12_OPTIONS4 op = {};
 	s_checkFeatureSupport(d3dDevice, D3D12_FEATURE_D3D12_OPTIONS4, op);
 
 	AXE_UNUSED(op);
 }
 
-void Capabilities_DX12::_queryOptions5(DX12_ID3D12Device* d3dDevice) {
+void Capabilities_Dx12::_queryOptions5(Dx12_ID3D12Device* d3dDevice) {
 	::D3D12_FEATURE_DATA_D3D12_OPTIONS5 op = {};
 	s_checkFeatureSupport(d3dDevice, D3D12_FEATURE_D3D12_OPTIONS5, op);
 
 	_info.hasRaytracing = op.RaytracingTier != D3D12_RAYTRACING_TIER_NOT_SUPPORTED;
 }
 
-void Capabilities_DX12::_queryOptions6(DX12_ID3D12Device* d3dDevice) {
+void Capabilities_Dx12::_queryOptions6(Dx12_ID3D12Device* d3dDevice) {
 	::D3D12_FEATURE_DATA_D3D12_OPTIONS6 op = {};
 	s_checkFeatureSupport(d3dDevice, D3D12_FEATURE_D3D12_OPTIONS6, op);
 
 	AXE_UNUSED(op);
 }
 
-void Capabilities_DX12::_queryOptions7(DX12_ID3D12Device* d3dDevice) {
+void Capabilities_Dx12::_queryOptions7(Dx12_ID3D12Device* d3dDevice) {
 	::D3D12_FEATURE_DATA_D3D12_OPTIONS7 op = {};
 	s_checkFeatureSupport(d3dDevice, D3D12_FEATURE_D3D12_OPTIONS7, op);
 
 	_info.hasMeshShader = op.MeshShaderTier != D3D12_MESH_SHADER_TIER_NOT_SUPPORTED;
 }
 
-void Capabilities_DX12::_queryOptions8(DX12_ID3D12Device* d3dDevice) {
+void Capabilities_Dx12::_queryOptions8(Dx12_ID3D12Device* d3dDevice) {
 #if defined(D3D12_SDK_VERSION) && (D3D12_SDK_VERSION >= 3)
 	::D3D12_FEATURE_DATA_D3D12_OPTIONS8 op = {};
 	s_checkFeatureSupport(d3dDevice, D3D12_FEATURE_D3D12_OPTIONS8, op);
@@ -123,7 +123,7 @@ void Capabilities_DX12::_queryOptions8(DX12_ID3D12Device* d3dDevice) {
 #endif
 }
 
-void Capabilities_DX12::_queryOptions9(DX12_ID3D12Device* d3dDevice) {
+void Capabilities_Dx12::_queryOptions9(Dx12_ID3D12Device* d3dDevice) {
 #if defined(D3D12_SDK_VERSION) && (D3D12_SDK_VERSION >= 3)
 	::D3D12_FEATURE_DATA_D3D12_OPTIONS9 op = {};
 	s_checkFeatureSupport(d3dDevice, D3D12_FEATURE_D3D12_OPTIONS9, op);
@@ -132,7 +132,7 @@ void Capabilities_DX12::_queryOptions9(DX12_ID3D12Device* d3dDevice) {
 #endif
 }
 
-void Capabilities_DX12::_queryOptions10(DX12_ID3D12Device* d3dDevice) {
+void Capabilities_Dx12::_queryOptions10(Dx12_ID3D12Device* d3dDevice) {
 #if defined(D3D12_SDK_VERSION) && (D3D12_SDK_VERSION >= 4)
 	::D3D12_FEATURE_DATA_D3D12_OPTIONS10 op = {};
 	s_checkFeatureSupport(d3dDevice, D3D12_FEATURE_D3D12_OPTIONS10, op);
@@ -141,7 +141,7 @@ void Capabilities_DX12::_queryOptions10(DX12_ID3D12Device* d3dDevice) {
 #endif
 }
 
-void Capabilities_DX12::_queryOptions11(DX12_ID3D12Device* d3dDevice) {
+void Capabilities_Dx12::_queryOptions11(Dx12_ID3D12Device* d3dDevice) {
 #if defined(D3D12_SDK_VERSION) && (D3D12_SDK_VERSION >= 4)
 	::D3D12_FEATURE_DATA_D3D12_OPTIONS11 op = {};
 	s_checkFeatureSupport(d3dDevice, D3D12_FEATURE_D3D12_OPTIONS11, op);
@@ -150,7 +150,7 @@ void Capabilities_DX12::_queryOptions11(DX12_ID3D12Device* d3dDevice) {
 #endif
 }
 
-void Capabilities_DX12::_queryOptions12(DX12_ID3D12Device* d3dDevice) {
+void Capabilities_Dx12::_queryOptions12(Dx12_ID3D12Device* d3dDevice) {
 #if defined(D3D12_SDK_VERSION) && (D3D12_SDK_VERSION >= 600)
 	::HRESULT hr;
 	::D3D12_FEATURE_DATA_D3D12_OPTIONS12 op = {};
@@ -161,7 +161,7 @@ void Capabilities_DX12::_queryOptions12(DX12_ID3D12Device* d3dDevice) {
 #endif
 }
 
-void Capabilities_DX12::_queryOptions13(DX12_ID3D12Device* d3dDevice) {
+void Capabilities_Dx12::_queryOptions13(Dx12_ID3D12Device* d3dDevice) {
 #if defined(D3D12_SDK_VERSION) && (D3D12_SDK_VERSION >= 602)
 	::D3D12_FEATURE_DATA_D3D12_OPTIONS13 op = {};
 	s_checkFeatureSupport(d3dDevice, D3D12_FEATURE_D3D12_OPTIONS13, op);
@@ -170,7 +170,7 @@ void Capabilities_DX12::_queryOptions13(DX12_ID3D12Device* d3dDevice) {
 #endif
 }
 
-void Capabilities_DX12::_queryOptions14(DX12_ID3D12Device* d3dDevice) {
+void Capabilities_Dx12::_queryOptions14(Dx12_ID3D12Device* d3dDevice) {
 #if defined(D3D12_SDK_VERSION) && (D3D12_SDK_VERSION >= 606)
 	::D3D12_FEATURE_DATA_D3D12_OPTIONS14 op = {};
 	s_checkFeatureSupport(d3dDevice, D3D12_FEATURE_D3D12_OPTIONS14, op);
@@ -179,7 +179,7 @@ void Capabilities_DX12::_queryOptions14(DX12_ID3D12Device* d3dDevice) {
 #endif
 }
 
-void Capabilities_DX12::_queryOptions15(DX12_ID3D12Device* d3dDevice) {
+void Capabilities_Dx12::_queryOptions15(Dx12_ID3D12Device* d3dDevice) {
 #if defined(D3D12_SDK_VERSION) && (D3D12_SDK_VERSION >= 606)
 	::D3D12_FEATURE_DATA_D3D12_OPTIONS15 op = {};
 	s_checkFeatureSupport(d3dDevice, D3D12_FEATURE_D3D12_OPTIONS15, op);
@@ -188,7 +188,7 @@ void Capabilities_DX12::_queryOptions15(DX12_ID3D12Device* d3dDevice) {
 #endif
 }
 
-void Capabilities_DX12::_queryOptions16(DX12_ID3D12Device* d3dDevice) {
+void Capabilities_Dx12::_queryOptions16(Dx12_ID3D12Device* d3dDevice) {
 #if defined(D3D12_SDK_VERSION) && (D3D12_SDK_VERSION >= 608)
 	::D3D12_FEATURE_DATA_D3D12_OPTIONS16 op = {};
 	s_checkFeatureSupport(d3dDevice, D3D12_FEATURE_D3D12_OPTIONS16, op);
@@ -197,7 +197,7 @@ void Capabilities_DX12::_queryOptions16(DX12_ID3D12Device* d3dDevice) {
 #endif
 }
 
-void Capabilities_DX12::_queryOptions17(DX12_ID3D12Device* d3dDevice) {
+void Capabilities_Dx12::_queryOptions17(Dx12_ID3D12Device* d3dDevice) {
 #if defined(D3D12_SDK_VERSION) && (D3D12_SDK_VERSION >= 609)
 	::D3D12_FEATURE_DATA_D3D12_OPTIONS17 op = {};
 	s_checkFeatureSupport(d3dDevice, D3D12_FEATURE_D3D12_OPTIONS17, op);
@@ -206,7 +206,7 @@ void Capabilities_DX12::_queryOptions17(DX12_ID3D12Device* d3dDevice) {
 #endif
 }
 
-void Capabilities_DX12::_queryOptions18(DX12_ID3D12Device* d3dDevice) {
+void Capabilities_Dx12::_queryOptions18(Dx12_ID3D12Device* d3dDevice) {
 #if defined(D3D12_SDK_VERSION) && (D3D12_SDK_VERSION >= 609)
 	::D3D12_FEATURE_DATA_D3D12_OPTIONS18 op = {};
 	s_checkFeatureSupport(d3dDevice, D3D12_FEATURE_D3D12_OPTIONS18, op);
@@ -215,7 +215,7 @@ void Capabilities_DX12::_queryOptions18(DX12_ID3D12Device* d3dDevice) {
 #endif
 }
 
-void Capabilities_DX12::_queryOptions19(DX12_ID3D12Device* d3dDevice) {
+void Capabilities_Dx12::_queryOptions19(Dx12_ID3D12Device* d3dDevice) {
 #if defined(D3D12_SDK_VERSION) && (D3D12_SDK_VERSION >= 610)
 	::D3D12_FEATURE_DATA_D3D12_OPTIONS19 op = {};
 	s_checkFeatureSupport(d3dDevice, D3D12_FEATURE_D3D12_OPTIONS19, op);
@@ -224,7 +224,7 @@ void Capabilities_DX12::_queryOptions19(DX12_ID3D12Device* d3dDevice) {
 #endif
 }
 
-void Capabilities_DX12::_queryOptions20(DX12_ID3D12Device* d3dDevice) {
+void Capabilities_Dx12::_queryOptions20(Dx12_ID3D12Device* d3dDevice) {
 #if defined(D3D12_SDK_VERSION) && (D3D12_SDK_VERSION >= 611)
 	::D3D12_FEATURE_DATA_D3D12_OPTIONS20 op = {};
 	s_checkFeatureSupport(d3dDevice, D3D12_FEATURE_D3D12_OPTIONS20, op);
@@ -233,7 +233,7 @@ void Capabilities_DX12::_queryOptions20(DX12_ID3D12Device* d3dDevice) {
 #endif
 }
 
-void Capabilities_DX12::_queryOptions21(DX12_ID3D12Device* d3dDevice) {
+void Capabilities_Dx12::_queryOptions21(Dx12_ID3D12Device* d3dDevice) {
 #if defined(D3D12_SDK_VERSION) && (D3D12_SDK_VERSION >= 612)
 	::D3D12_FEATURE_DATA_D3D12_OPTIONS21 op = {};
 	s_checkFeatureSupport(d3dDevice, D3D12_FEATURE_D3D12_OPTIONS21, op);
@@ -242,7 +242,7 @@ void Capabilities_DX12::_queryOptions21(DX12_ID3D12Device* d3dDevice) {
 #endif
 }
 
-void Capabilities_DX12::_queryHighestShaderModel(DX12_ID3D12Device* d3dDevice) {
+void Capabilities_Dx12::_queryHighestShaderModel(Dx12_ID3D12Device* d3dDevice) {
     ::HRESULT hr;
 
     static const D3D_SHADER_MODEL s_shaderModels[] = {
@@ -289,7 +289,7 @@ void Capabilities_DX12::_queryHighestShaderModel(DX12_ID3D12Device* d3dDevice) {
 	const auto kReqShaderModel = D3D_SHADER_MODEL_6_0;
 	if (s.HighestShaderModel < kReqShaderModel)
 	{
-		AXE_LOG_WARN("DX12 supported shader model 0x{:0X} < 0x{:0X} is required for DXIL shader",
+		AXE_LOG_WARN("Dx12 supported shader model 0x{:0X} < 0x{:0X} is required for DXIL shader",
 			static_cast<int>(s.HighestShaderModel), static_cast<int>(kReqShaderModel)
 		);
 	}
@@ -300,7 +300,7 @@ void Capabilities_DX12::_queryHighestShaderModel(DX12_ID3D12Device* d3dDevice) {
 	}
 }
 
-void Capabilities_DX12::_queryHighestFeatureLevel(DX12_ID3D12Device* d3dDevice) {
+void Capabilities_Dx12::_queryHighestFeatureLevel(Dx12_ID3D12Device* d3dDevice) {
 	::HRESULT hr;
 
 	// Check against a list of all feature levels present in d3dcommon.h
@@ -336,7 +336,7 @@ void Capabilities_DX12::_queryHighestFeatureLevel(DX12_ID3D12Device* d3dDevice) 
 	hr = d3dDevice->CheckFeatureSupport(D3D12_FEATURE_FEATURE_LEVELS, &featLevels, sizeof(featLevels));
 	if (hr == DXGI_ERROR_UNSUPPORTED)
 	{
-		AXE_LOG_WARN("DX12 none supported feature level: {}", hr);
+		AXE_LOG_WARN("Dx12 none supported feature level: {}", hr);
 		_d3dMaxFeatureLevel = static_cast<::D3D_FEATURE_LEVEL>(0);
 	}
 	else

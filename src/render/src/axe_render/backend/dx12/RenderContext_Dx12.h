@@ -3,15 +3,15 @@
 #if AXE_RENDER_HAS_DX12
 
 #include <axe_render/RenderContext.h>
-#include "Common_DX12.h"
+#include "Common_Dx12.h"
 
 namespace axe {
 
-class RenderContext_DX12 : public RenderContext {
-	AXE_RTTI_INFO(RenderContext_DX12, RenderContext)
-	using Util = DX12Util;
+class RenderContext_Dx12 : public RenderContext {
+	AXE_RTTI_INFO(RenderContext_Dx12, RenderContext)
+	using Util = Dx12Util;
 public:
-	RenderContext_DX12(GpuDevice& device, const CreateDesc& desc);
+	RenderContext_Dx12(GpuDevice& device, const CreateDesc& desc);
 
 	ComPtr<ID3D12RootSignature>		  m_rootSignature;
 	ComPtr<ID3D12PipelineState>		  m_pipelineState;
@@ -24,15 +24,15 @@ public:
 
 	// Synchronization objects.
 	HANDLE m_fenceEvent;
-	ComPtr<ID3D12Fence> m_fence; // TODO Fence_DX12
+	ComPtr<ID3D12Fence> m_fence; // TODO Fence_Dx12
 	UINT64 m_fenceValue;
 
 	virtual void onBeginRender() final;
 	virtual void onEndRender() final;
 
 	GpuDevice_Dx12*				renderDevice();
-	DX12_ID3D12Device*			d3dDevice();
-	DX12_ID3D12CommandQueue*	d3dGraphicsCmdQueue() { return _graphicsCmdQueue; }
+	Dx12_ID3D12Device*			d3dDevice();
+	Dx12_ID3D12CommandQueue*	d3dGraphicsCmdQueue() { return _graphicsCmdQueue; }
 
 	virtual void onSetSwapChainFrameBufferSize(const Vec2i& newSize) final;
 	virtual void onCommit(RenderCommandBuffer& cmdBuf) final;
@@ -47,12 +47,12 @@ private:
 	void _test_LoadAssets();
 	void _test_WaitForPreviousFrame();
 
-	UPtr<SwapChain_DX12>			_swapChain;
-	ComPtr<DX12_ID3D12CommandQueue> _graphicsCmdQueue;
-	ComPtr<DX12_ID3D12CommandQueue> _computeCmdQueue;
-//	ComPtr<DX12_ID3D12CommandQueue> _copyCmdQueue; // no use atm
+	UPtr<SwapChain_Dx12>			_swapChain;
+	ComPtr<Dx12_ID3D12CommandQueue> _graphicsCmdQueue;
+	ComPtr<Dx12_ID3D12CommandQueue> _computeCmdQueue;
+//	ComPtr<Dx12_ID3D12CommandQueue> _copyCmdQueue; // no use atm
 
-}; // RenderContext_DX12
+}; // RenderContext_Dx12
 
 } // namespace axe
 

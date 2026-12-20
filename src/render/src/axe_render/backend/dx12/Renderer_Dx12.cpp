@@ -1,14 +1,14 @@
 #if AXE_RENDER_HAS_DX12
 
-#include "Renderer_DX12.h"
+#include "Renderer_Dx12.h"
 #include "GpuDevice_Dx12.h"
-#include "RenderContext_DX12.h"
+#include "RenderContext_Dx12.h"
 
 namespace axe {
 
-AXE_RenderObject_LIST(AXE_RenderSystem_NewObjectImp, DX12, override)
+AXE_RenderObject_LIST(AXE_RenderSystem_NewObjectImpl, Dx12, override)
 
-Renderer_DX12::Renderer_DX12(const CreateDesc& desc)
+Renderer_Dx12::Renderer_Dx12(const CreateDesc& desc)
 	: Base(desc)
 {
 	::HRESULT hr;
@@ -41,7 +41,7 @@ Renderer_DX12::Renderer_DX12(const CreateDesc& desc)
 	_getHardwareAdapterBasicInfo();
 }
 
-void Renderer_DX12::setDebugLayer(bool isEnable) {
+void Renderer_Dx12::setDebugLayer(bool isEnable) {
 #if AXE_RENDER_DEBUG_LAYER
 	// Enable the debug layer (requires the Graphics Tools "optional feature" from Windows Settings > System > Optional features).
 	// NOTE: Enabling the debug layer after device creation will invalidate the active device.
@@ -56,7 +56,7 @@ void Renderer_DX12::setDebugLayer(bool isEnable) {
 #endif
 }
 
-void Renderer_DX12::setGpuBasedValidation(bool isEnable, ::D3D12_GPU_BASED_VALIDATION_FLAGS flags) {
+void Renderer_Dx12::setGpuBasedValidation(bool isEnable, ::D3D12_GPU_BASED_VALIDATION_FLAGS flags) {
 #if AXE_RENDER_DEBUG_LAYER
 	AXE_ASSERT(_d3dDebug != nullptr);
 
@@ -72,16 +72,16 @@ void Renderer_DX12::setGpuBasedValidation(bool isEnable, ::D3D12_GPU_BASED_VALID
 #endif
 }
 
-void Renderer_DX12::setSyncCommandQueueValidation(bool isEnable) {
+void Renderer_Dx12::setSyncCommandQueueValidation(bool isEnable) {
 #if AXE_RENDER_DEBUG_LAYER
 	_d3dDebug->SetEnableSynchronizedCommandQueueValidation(isEnable);
 #endif
 }
 
-void Renderer_DX12::Helper::forEachDXGIAdapter(ForEachDXGIAdapterHandler func) {
+void Renderer_Dx12::Helper::forEachDXGIAdapter(ForEachDXGIAdapterHandler func) {
 	AXE_ASSERT(func != nullptr);
 
-	auto* renderer	  = Renderer_DX12::s_instance();
+	auto* renderer	  = Renderer_Dx12::s_instance();
 	auto* dxgiFactory = renderer->dxgiFactory();
 	AXE_ASSERT(dxgiFactory != nullptr);
 
@@ -100,7 +100,7 @@ void Renderer_DX12::Helper::forEachDXGIAdapter(ForEachDXGIAdapterHandler func) {
 
 		if (!Util::isValid(hr))
 		{
-			AXE_LOG_ERROR("[forEachDXGIAdapter] error: {}", DX12_HRESULT_String(hr, nullptr));
+			AXE_LOG_ERROR("[forEachDXGIAdapter] error: {}", Dx12_HRESULT_String(hr, nullptr));
 			continue;
 		}
 
@@ -111,11 +111,11 @@ void Renderer_DX12::Helper::forEachDXGIAdapter(ForEachDXGIAdapterHandler func) {
 	}
 }
 
-void Renderer_DX12::_getHardwareAdapterBasicInfo() {
+void Renderer_Dx12::_getHardwareAdapterBasicInfo() {
 	Helper::forEachDXGIAdapter([this](IDXGIAdapter* dxgiAdapter) {
 		::HRESULT hr;
 
-		ComPtr<DX12_IDXGIAdapter> adapter;
+		ComPtr<Dx12_IDXGIAdapter> adapter;
 		hr = dxgiAdapter->QueryInterface(IID_PPV_ARGS(adapter.ptrForInit()));
 		if (!Util::isValid(hr))
 			return false;
@@ -142,7 +142,7 @@ void Renderer_DX12::_getHardwareAdapterBasicInfo() {
 		UtfUtil::convert(adapterInfo.name, desc.Description);
 		adapterInfo.memorySize = desc.DedicatedVideoMemory;
 
-		AXE_LOG("DX12 Adapter = {}\n"
+		AXE_LOG("Dx12 Adapter = {}\n"
 				"    SubSysId = {}\n"
 				"    Revision = {}\n"
 				"    VendorId = 0x{:0X}\n"
@@ -169,7 +169,7 @@ void Renderer_DX12::_getHardwareAdapterBasicInfo() {
 		ComPtr<IDXGIOutput> dxgiOutput;
 		while (adapter->EnumOutputs(outputIndex++, dxgiOutput.ptrForInit()) == S_OK)
 		{
-			ComPtr<DX12_IDXGIOutput> output;
+			ComPtr<Dx12_IDXGIOutput> output;
 			if (!dxgiOutput.As(&output))
 				continue;
 
@@ -201,8 +201,8 @@ void Renderer_DX12::_getHardwareAdapterBasicInfo() {
 }
 
 #if AXE_RENDER_DEBUG_LAYER
-Renderer_DX12::LiveObjectReporter::~LiveObjectReporter() {
-	ComPtr<DX12_IDXGIDebug> dxgiDebug;
+Renderer_Dx12::LiveObjectReporter::~LiveObjectReporter() {
+	ComPtr<Dx12_IDXGIDebug> dxgiDebug;
 	if (SUCCEEDED(DXGIGetDebugInterface1(0, IID_PPV_ARGS(dxgiDebug.ptrForInit()))))
 	{
 		ComPtr<IDXGIInfoQueue> pInfoQueue;
@@ -215,21 +215,21 @@ Renderer_DX12::LiveObjectReporter::~LiveObjectReporter() {
 }
 #endif
 
-GpuDevice_Dx12* Renderer_DX12::findDevice(int i) const {
+GpuDevice_Dx12* Renderer_Dx12::findDevice(int i) const {
 	return static_cast<GpuDevice_Dx12*>(Base::findDevice(i));
 }
 
-Span< GpuDevice_Dx12* > Renderer_DX12::devices() {
+Span< GpuDevice_Dx12* > Renderer_Dx12::devices() {
 	using DST = GpuDevice_Dx12*;
 	return Span<DST>(reinterpret_cast<DST*>(_devices.data()), _devices.size());
 }
 
-DX12_ID3D12Device* Renderer_DX12::d3dDevice(int i) {
+Dx12_ID3D12Device* Renderer_Dx12::d3dDevice(int i) {
 	auto* p = findDevice(i);
 	return p ? p->d3dDevice() : nullptr;
 }
 
-GpuDevice* Renderer_DX12::onCreateGpuDevice(GpuDevice_CreateDesc& desc) {
+GpuDevice* Renderer_Dx12::onCreateGpuDevice(GpuDevice_CreateDesc& desc) {
 	return new GpuDevice_Dx12(desc);
 }
 
