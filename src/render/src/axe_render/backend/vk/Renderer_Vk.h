@@ -11,18 +11,16 @@ class Renderer_Vk : public Renderer {
 	AXE_RTTI_INFO(Renderer_Vk, Renderer)
 public:
 	AXE_DOWNCAST_GET_INSTANCE()
-
+	AXE_Renderer_InterfaceFunctions(Vk)
+	
 	Renderer_Vk(const CreateDesc& desc);
 
-	GpuDevice_Vk*		 findDevice(int i) const;
-	Span<GpuDevice_Vk*> devices();
-	::VkDevice		 vkDevice(int i);
-	
+	::VkDevice				  vkDevice(int i);
 	AXE_VkPhysicalDeviceList& physicalDeviceList()	{ return _gpuList; }
 	AXE_VkInstance&			  vkInst()				{ return _vkInst; }
 protected:
+	AXE_RenderObject_LIST(AXE_Renderer_NewObject, Vk, override)
 	virtual GpuDevice* onCreateGpuDevice(GpuDevice_CreateDesc& desc) final;
-	AXE_RenderObject_LIST(AXE_RenderSystem_NewObject, Vk, override)
 private:
 	void _createVkInstance();
 	void _getHardwareAdapterBasicInfo();

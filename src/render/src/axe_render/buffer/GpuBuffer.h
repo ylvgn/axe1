@@ -21,11 +21,13 @@ public:
 	using Type		 = GpuBufferType;
 	using CreateDesc = GpuBuffer_CreateDesc;
 
+	static SPtr<This> s_new(/*const MemAllocRequest& req,*/ const CreateDesc& desc);
+	
 	using Base::Base;
 
 	axeRenderResources_InterfaceFunctions(GpuBuffer)
 
-	void create(const CreateDesc& desc); // please create from GpuDevice::createGpuBuffer
+	void create(const CreateDesc& desc);
 
 	size_t	bufferSize() const { return _desc.bufferSize; }
 	void	uploadToGpu(ByteSpan data, size_t offset = 0);
@@ -33,6 +35,8 @@ public:
 	const CreateDesc& desc() const { return _desc; }
 
 protected:
+	GpuBuffer(GpuDevice& device, const CreateDesc& desc) noexcept;
+	
 	virtual void onCreate(const CreateDesc& desc) = 0;
 	virtual void onUploadToGpu(ByteSpan data, size_t offset) = 0;
 

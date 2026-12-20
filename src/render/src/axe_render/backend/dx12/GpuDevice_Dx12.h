@@ -15,7 +15,6 @@ public:
 
 	Dx12_IDXGIDevice*	dxgiDevice()	{ return _dxgiDevice; }
 	Dx12_ID3D12Device*	d3dDevice()		{ return _d3dDevice; }
-
 private:
 	static void s_D3D12MessageFunc(::D3D12_MESSAGE_CATEGORY Category
 		, ::D3D12_MESSAGE_SEVERITY Severity

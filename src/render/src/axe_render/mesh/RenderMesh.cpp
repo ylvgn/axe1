@@ -498,7 +498,8 @@ void RenderSubMesh::_setVertexBuffer(ByteSpan vertexData) {
 	desc.type		= GpuBufferType::Vertex;
 	desc.bufferSize = vertexData.size();
 
-	_vertexBuffer = SPtr_fromUPtr(Renderer::s_rootDevice()->createGpuBuffer(desc));
+	_vertexBuffer = GpuBuffer::s_new(desc);
+	_vertexBuffer->create(desc);
 	_vertexBuffer->uploadToGpu(vertexData);
 }
 
@@ -511,7 +512,8 @@ void RenderSubMesh::_setIndexBuffer(ByteSpan indexData) {
 	desc.type		= GpuBufferType::Index;
 	desc.bufferSize = indexData.size();
 
-	_indexBuffer = SPtr_fromUPtr(Renderer::s_rootDevice()->createGpuBuffer(desc));
+	_indexBuffer = GpuBuffer::s_new(desc);
+	_indexBuffer->create(desc);
 	_indexBuffer->uploadToGpu(indexData);
 }
 

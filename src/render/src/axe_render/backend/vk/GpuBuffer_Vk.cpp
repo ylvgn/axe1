@@ -5,6 +5,11 @@
 
 namespace axe {
 
+GpuBuffer_Vk::GpuBuffer_Vk(GpuDevice& device, const CreateDesc& desc)
+	: Base(device, desc)
+{
+}
+
 GpuDevice_Vk* GpuBuffer_Vk::renderDevice() {
 	return static_cast<GpuDevice_Vk*>(_device);
 }

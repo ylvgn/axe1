@@ -38,10 +38,6 @@ GpuDevice_Vk::GpuDevice_Vk(CreateDesc& desc)
 	_device.create(*this);
 }
 
-UPtr<GpuBuffer> GpuDevice_Vk::onCreateGpuBuffer(const GpuBuffer_CreateDesc& desc) {
-	return UPtr<GpuBuffer>(new GpuBuffer_Vk(*this));
-}
-
 } // namespace axe
 
 #endif // AXE_RENDER_HAS_VK

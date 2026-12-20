@@ -10,9 +10,11 @@ namespace axe {
 class GpuBuffer_Dx12 : public GpuBuffer {
 	AXE_RTTI_INFO(GpuBuffer_Dx12, GpuBuffer)
 public:
-	//Dx12_ID3DBuffer* d3dBuf() { return _d3dBuf; }
-
 	using Base::Base;
+
+	GpuBuffer_Dx12(GpuDevice& device, const CreateDesc& desc);
+	
+	//Dx12_ID3DBuffer* d3dBuf() { return _d3dBuf; }
 
 protected:
 	virtual void onCreate(const CreateDesc& desc) final;

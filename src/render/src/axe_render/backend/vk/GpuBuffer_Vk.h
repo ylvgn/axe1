@@ -13,6 +13,8 @@ class GpuBuffer_Vk : public GpuBuffer {
 	AXE_RTTI_INFO(GpuBuffer_Vk, GpuBuffer)
 public:
 	using Base::Base;
+	
+	GpuBuffer_Vk(GpuDevice& device, const CreateDesc& desc);
 
 	GpuDevice_Vk*				renderDevice();
 	AXE_VmaBuffer&			vmaBuffer()			{ return _buffer; }

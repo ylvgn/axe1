@@ -28,7 +28,7 @@ public:
 	using CreateDesc	= RenderContext_CreateDesc;
 	using EventHandler	= RenderContext_EventHandler;
 
-	static UPtr<This> s_new(/*const MemAllocRequest& req,*/ CreateDesc& desc, int deviceIndex = 0);
+	static UPtr<This> s_new(/*const MemAllocRequest& req,*/ const CreateDesc& desc);
 
 			void   beginRender();
 	virtual void onBeginRender() {}
@@ -51,11 +51,11 @@ public:
 	void render();
 	
 #if AXE_OS_WINDOWS
-	::HWND						hwnd()	const { return _window->hwnd(); }
+	::HWND	hwnd()	const { return _window->hwnd(); }
 #endif
 
 protected:
-	RenderContext(GpuDevice& device, const CreateDesc& desc) noexcept; // please create from 'Renderer::newRenderContext'
+	RenderContext(GpuDevice& device, const CreateDesc& desc) noexcept;
 
 	template<class IMPL>
 	void _dispatch(IMPL* impl, RenderCommandBuffer& cmdBuf) {

@@ -549,7 +549,7 @@ void Context_Vk_Win32::onCmd_DrawCall(RenderCommand_DrawCall& cmd) {
 
 	if (vertexBuffer) {
 		VkBuffer	 vkVB	 = vertexBuffer->vkBuffer();
-		VkDeviceSize vOffset = static_cast<VkDeviceSize>(cmd.vertexOffset);
+		VkDeviceSize vOffset = static_cast<VkDeviceSize>(cmd.vertexOffsetInBytes);
 		::vkCmdBindVertexBuffers(cb, 0, 1, &vkVB, &vOffset);
 	}
 
@@ -562,7 +562,7 @@ void Context_Vk_Win32::onCmd_DrawCall(RenderCommand_DrawCall& cmd) {
 		VkIndexType indexType = (cmd.indexType == RenderDataType::UInt32)
 			? VK_INDEX_TYPE_UINT32
 			: VK_INDEX_TYPE_UINT16;
-		::vkCmdBindIndexBuffer(cb, indexBuffer->vkBuffer(), static_cast<VkDeviceSize>(cmd.indexOffset), indexType);
+		::vkCmdBindIndexBuffer(cb, indexBuffer->vkBuffer(), static_cast<VkDeviceSize>(cmd.indexOffsetInBytes), indexType);
 		::vkCmdDrawIndexed(cb, VkUtil::castUInt32(cmd.indexCount), 1, 0, 0, 0);
 	} else if (cmd.vertexCount > 0) {
 		::vkCmdDraw(cb, VkUtil::castUInt32(cmd.vertexCount), 1, 0, 0);

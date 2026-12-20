@@ -6,7 +6,8 @@
 
 namespace axe {
 
-AXE_RenderObject_LIST(AXE_RenderSystem_NewObjectImpl, Dx12, override)
+AXE_Renderer_InterfaceFunctionsImpl(Dx12)
+AXE_RenderObject_LIST(AXE_Renderer_NewObjectImpl, Dx12, override)
 
 Renderer_Dx12::Renderer_Dx12(const CreateDesc& desc)
 	: Base(desc)
@@ -214,15 +215,6 @@ Renderer_Dx12::LiveObjectReporter::~LiveObjectReporter() {
 	}
 }
 #endif
-
-GpuDevice_Dx12* Renderer_Dx12::findDevice(int i) const {
-	return static_cast<GpuDevice_Dx12*>(Base::findDevice(i));
-}
-
-Span< GpuDevice_Dx12* > Renderer_Dx12::devices() {
-	using DST = GpuDevice_Dx12*;
-	return Span<DST>(reinterpret_cast<DST*>(_devices.data()), _devices.size());
-}
 
 Dx12_ID3D12Device* Renderer_Dx12::d3dDevice(int i) {
 	auto* p = findDevice(i);

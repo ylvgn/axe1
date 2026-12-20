@@ -305,6 +305,10 @@ struct ColorRGBA {
 	bool operator== (const ColorRGBA<T>& v) const { return r == v.r && g == v.g && b == v.b && a == v.a; }
 	bool operator!= (const ColorRGBA<T>& v) const { return r != v.r || g != v.g || b != v.b || a != v.a; }
 
+	static ColorRGBA s_Red() 	{ return ColorRGBA(T(255),	T(0),	T(0),	T(255)); }
+	static ColorRGBA s_Green() 	{ return ColorRGBA(T(0),	T(255),	T(0),	T(255)); }
+	static ColorRGBA s_Blue() 	{ return ColorRGBA(T(0),	T(0),	T(255),	T(255)); }
+
 	template<class COLOR>
 	static ColorRGBA s_cast(const COLOR& r) {
 		ColorRGBA o {0,0,0,0};

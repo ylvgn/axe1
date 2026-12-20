@@ -25,16 +25,12 @@ public:
 
 	RenderCapabilities* capabilities()	const	{ return _capabilities; }
 
-	AXE_NODISCARD UPtr<GpuBuffer> createGpuBuffer(const GpuBuffer_CreateDesc& desc);
-
 	RendererApi			api()			const	{ return _desc.api; }
 	bool				vsync()			const	{ return _desc.vsync; }
 	bool				multithread()	const	{ return _desc.multithread; }
 
 protected:
-	GpuDevice(CreateDesc& desc) noexcept; // please create from Renderer::createDevice
-
-	virtual UPtr<GpuBuffer> onCreateGpuBuffer(const GpuBuffer_CreateDesc& desc);
+	GpuDevice(CreateDesc& desc) noexcept; // please create from Renderer::createGpuDevice
 
 	RenderCapabilities* _capabilities = nullptr;
 private:

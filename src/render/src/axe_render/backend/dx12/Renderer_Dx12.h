@@ -12,15 +12,13 @@ class Renderer_Dx12 : public Renderer {
 	using Util = Dx12Util;
 public:
 	AXE_DOWNCAST_GET_INSTANCE()
-
+	AXE_Renderer_InterfaceFunctions(Dx12)
+	
 	Renderer_Dx12(const CreateDesc& desc);
 
 	static Dx12_ID3D12Device* s_d3dDevice() { auto* t = s_instance(); return t ? t->d3dDevice(0) : nullptr; }
 
 	virtual GpuDevice* onCreateGpuDevice(GpuDevice_CreateDesc& desc) final;
-
-	GpuDevice_Dx12*	   findDevice(int i) const;
-	Span<GpuDevice_Dx12*> devices();
 
 	Dx12_IDXGIFactory* dxgiFactory() { return _dxgiFactory; }
 	Dx12_ID3D12Device* d3dDevice(int i = 0);
@@ -41,7 +39,7 @@ public:
 	Dx12_ID3D12Debug*  d3dDebug() { return _d3dDebug; }
 #endif
 protected:
-	AXE_RenderObject_LIST(AXE_RenderSystem_NewObject, Dx12, override)
+	AXE_RenderObject_LIST(AXE_Renderer_NewObject, Dx12, override)
 private:
 #if AXE_RENDER_DEBUG_LAYER
 	struct LiveObjectReporter

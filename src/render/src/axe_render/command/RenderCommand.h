@@ -120,8 +120,8 @@ public:
 //	SPtr<Material>			material;
 //	int						materialPassIndex = 0;
 
-	size_t					indexOffset		= 0;
-	size_t					vertexOffset	= 0;
+	size_t					indexOffsetInBytes	= 0;
+	size_t					vertexOffsetInBytes	= 0;
 	size_t					vertexCount		= 0;
 	size_t					indexCount		= 0;
 

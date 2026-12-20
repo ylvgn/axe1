@@ -5,17 +5,14 @@
 
 namespace axe {
 
-AXE_RenderObject_LIST(AXE_RenderSystem_NewObjectImpl, Vk, override)
+AXE_Renderer_InterfaceFunctionsImpl(Vk)
+AXE_RenderObject_LIST(AXE_Renderer_NewObjectImpl, Vk, override)
 
 Renderer_Vk::Renderer_Vk(const CreateDesc& desc)
 	: Base(desc)
 {
 	_createVkInstance();
 	_getHardwareAdapterBasicInfo();
-}
-
-GpuDevice_Vk* Renderer_Vk::findDevice(int i) const {
-	return static_cast<GpuDevice_Vk*>(Base::findDevice(i));
 }
 
 void Renderer_Vk::_createVkInstance() {
@@ -148,11 +145,6 @@ void Renderer_Vk::_getHardwareAdapterBasicInfo() {
 		}
 #endif
 	}
-}
-
-Span< GpuDevice_Vk* > Renderer_Vk::devices() {
-	using DST = GpuDevice_Vk*;
-	return Span<DST>(reinterpret_cast<DST*>(_devices.data()), _devices.size());
 }
 
 ::VkDevice Renderer_Vk::vkDevice(int i) {

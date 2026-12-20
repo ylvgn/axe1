@@ -28,17 +28,4 @@ GpuDevice::~GpuDevice() noexcept {
 	renderer->onGpuDeviceDestroy(this);
 }
 
-UPtr<GpuBuffer> GpuDevice::createGpuBuffer(const GpuBuffer_CreateDesc& desc) {
-	auto buf = onCreateGpuBuffer(desc);
-	if (buf) {
-		buf->create(desc);
-	}
-	return buf;
-}
-
-UPtr<GpuBuffer> GpuDevice::onCreateGpuBuffer(const GpuBuffer_CreateDesc& desc) {
-	AXE_ASSERT_NOT_IMPLEMENTED();
-	return nullptr;
-}
-
 } // namespace axe

@@ -5,6 +5,11 @@
 
 namespace axe {
 
+GpuBuffer_Dx12::GpuBuffer_Dx12(GpuDevice& device, const CreateDesc& desc)
+	: Base(device, desc)
+{
+}
+
 void GpuBuffer_Dx12::onCreate(const CreateDesc& desc)  {
 	//if (desc.bufferSize <= 0)	AXE_THROW_ERROR("buffer size = 0");
 	//if (desc.stride <= 0)		AXE_THROW_ERROR("stride == 0");

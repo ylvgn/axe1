@@ -403,7 +403,7 @@ public: \
 /*	E(RenderPassColorBuffer		, API, SUFFIX) */ \
 /*	E(RenderPassDepthBuffer		, API, SUFFIX) */ \
 /*	E(RenderRequest				, API, SUFFIX) */ \
-/*	E(GpuBuffer					, API, SUFFIX) */ \
+	E(GpuBuffer					, API, SUFFIX) \
 /*	E(GpuBufferPool				, API, SUFFIX) */ \
 /*	E(StructuredGpuBuffer		, API, SUFFIX) */ \
 /*	E(Shader					, API, SUFFIX) */ \
@@ -418,14 +418,14 @@ public: \
 /*	E(TextureCube				, API, SUFFIX) */ \
 //----
 
-#define AXE_RenderSystem_NewObject(OBJ, API, SUFFIX) \
-	AXE_NODISCARD virtual UPtr<OBJ> new##OBJ(/*const MemAllocRequest& req,*/ const OBJ##_CreateDesc& desc, int deviceIndex = 0) SUFFIX; \
+#define AXE_Renderer_NewObject(OBJ, API, SUFFIX) \
+	AXE_NODISCARD virtual UPtr<OBJ> new##OBJ(/*const MemAllocRequest& req,*/ const OBJ##_CreateDesc& desc) SUFFIX; \
 //----
 
-#define AXE_RenderSystem_NewObjectImpl(OBJ, API, SUFFIX) \
-	UPtr<OBJ> Renderer_##API::new##OBJ(/*const MemAllocRequest& req,*/ const OBJ##_CreateDesc& desc, int deviceIndex /*= 0*/) { \
+#define AXE_Renderer_NewObjectImpl(OBJ, API, SUFFIX) \
+	UPtr<OBJ> Renderer_##API::new##OBJ(/*const MemAllocRequest& req,*/ const OBJ##_CreateDesc& desc) { \
 		using OBJ_API_T = typename OBJ##_##API; \
-		auto* device = findDevice(deviceIndex); \
+		auto* device = s_rootDevice(); \
 		AXE_ASSERT(device != nullptr); \
 		return UPtr<OBJ_API_T>(new OBJ_API_T(*device, desc)); \
 	} \
