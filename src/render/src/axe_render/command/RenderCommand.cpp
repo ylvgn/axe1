@@ -3,14 +3,26 @@
 
 namespace axe {
 
-void RenderCommandBuffer::reset(RenderContext* ctx) {
+RenderCommandBuffer::~RenderCommandBuffer() noexcept {
+	clear();
+}
+
+void RenderCommandBuffer::clear() {
 	for (auto* cmd : _commands) {
 		cmd->~RenderCommand();
 	}
 	_allocator.clear();
 	_commands.clear();
+}
 
-	_scissorRect = Rect2f(Vec2f::s_zero(), Vec2f::s_cast(ctx->swapChainFrameBufferSize()));
+void RenderCommandBuffer::reset(RenderContext* ctx) {
+	clear();
+
+	if (ctx) {
+		_scissorRect = Rect2f(Vec2f::s_zero()
+							, Vec2f::s_cast(ctx->swapChainFrameBufferSize())
+						);
+	}
 }
 
 } // namespace axe

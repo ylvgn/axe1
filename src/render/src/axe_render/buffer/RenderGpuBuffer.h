@@ -5,12 +5,13 @@
 namespace axe {
 
 class RenderGpuBuffer_CreateDesc {
+	static const constexpr size_t kByteStride = 16;
 public:
 	using Type = GpuBufferType;
 
 	Type	type		= Type::None;
-	size_t	stride		= 16;
 	size_t	bufferSize	= 0;
+	size_t	byteStride	= kByteStride; // <-- byteStride: vertex/index no need this, only for Structured/ConstBuf
 }; // RenderGpuBuffer_CreateDesc
 
 

@@ -148,17 +148,20 @@ public:
 class RenderCommandBuffer : public RenderObject {
 	AXE_RTTI_INFO(RenderCommandBuffer, RenderObject)
 public:
+	~RenderCommandBuffer() noexcept;
+
+	void clear();
 	void reset(RenderContext* ctx);
 
 	Span<RenderCommand*> commands() { return _commands; }
 
 	const Rect2f& scissorRect() const { return _scissorRect; }
-	const Rect2f& viewport() const { return _viewport; }
+	const Rect2f& viewport() 	const { return _viewport; }
 
 	void setViewport(const Rect2f& rect) {
-		_scissorRect = rect;
-		auto* cmd	 = newCommand<RenderCommand_SetViewport>();
-		cmd->rect	 = rect;
+		_viewport = rect;
+		auto* cmd = newCommand<RenderCommand_SetViewport>();
+		cmd->rect = rect;
 	}
 
 	void setScissorRect(const Rect2f& rect) {

@@ -542,14 +542,22 @@ public:
 
 template <typename T> using decay_t = typename decay<T>::type;
 
+#if 0
+#pragma mark------------ is_class --------------
+// is_class: https://en.cppreference.com/w/cpp/types/is_class.html
+// __is_class is compiler intrinsic (a built-in feature provided by the compiler)
+#endif
+template <class T> struct is_class : bool_constant<__is_class(T)> {};
+template <class T> inline constexpr bool is_class_v = is_class<T>::value;
 
+#if 0 // not cpp standard and not pass unit test
 //----
 template<typename T>
 struct __axe_is_nobase : bool_constant< !is_final_v<T> && !is_void_v<T> && !is_fundamental_v<T> > {};
 template<typename T> using is_nobase = __axe_is_nobase<T>;
 
 template <class T> inline constexpr bool is_nobase_v = is_nobase<T>::value;
-
+#endif
 
 //----
 template<size_t N> struct typeBySize;

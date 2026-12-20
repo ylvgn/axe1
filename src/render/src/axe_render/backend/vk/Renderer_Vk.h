@@ -13,7 +13,7 @@ public:
 	AXE_DOWNCAST_GET_INSTANCE()
 
 	Renderer_Vk(const CreateDesc& desc);
-	
+
 	Device_Vk*		 findDevice(int i) const;
 	Span<Device_Vk*> devices();
 	::VkDevice		 vkDevice(int i);

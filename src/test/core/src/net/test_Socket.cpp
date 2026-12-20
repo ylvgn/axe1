@@ -7,9 +7,6 @@ class Test_Socket : public UnitTestBase {
 public:
 	
 	void test_resolveIPv4() {
-		Vector<int> a;
-
-
 		IPv4 ip;
 		ip.resolve("localhost");
 		AXE_DUMP_VAR(ip);
