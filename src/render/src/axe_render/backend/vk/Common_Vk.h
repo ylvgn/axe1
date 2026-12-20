@@ -258,10 +258,10 @@ inline
 ::VkFormat VkUtil::getVkDataType(RenderDataType type) {
 	using SRC = RenderDataType;
 	switch (type) {
-		case SRC::UInt8:		return VK_FORMAT_R8_UINT; break;
-		case SRC::UInt8x2:		return VK_FORMAT_R8G8_UINT; break;
-		case SRC::UInt8x3:		return VK_FORMAT_R8G8B8_UINT; break;
-		case SRC::UInt8x4:		return VK_FORMAT_R8G8B8A8_UINT; break;
+		case SRC::UInt8:		return VK_FORMAT_R8_UINT;
+		case SRC::UInt8x2:		return VK_FORMAT_R8G8_UINT;
+		case SRC::UInt8x3:		return VK_FORMAT_R8G8B8_UINT;
+		case SRC::UInt8x4:		return VK_FORMAT_R8G8B8A8_UINT;
 	//---
 		case SRC::UInt16:		return VK_FORMAT_R16_UINT;
 		case SRC::UInt16x2:		return VK_FORMAT_R16G16_UINT;
@@ -308,15 +308,15 @@ inline
 		case SRC::SNorm16x3:	return VK_FORMAT_R16G16B16_SNORM;
 		case SRC::SNorm16x4:	return VK_FORMAT_R16G16B16A16_SNORM;
 	//---
-		case SRC::Float16:		return VK_FORMAT_R16_SFLOAT; break;
-		case SRC::Float16x2:	return VK_FORMAT_R16G16_SFLOAT; break;
-		case SRC::Float16x3:	return VK_FORMAT_R16G16B16_SFLOAT; break;
-		case SRC::Float16x4:	return VK_FORMAT_R16G16B16A16_SFLOAT; break;
+		case SRC::Float16:		return VK_FORMAT_R16_SFLOAT;
+		case SRC::Float16x2:	return VK_FORMAT_R16G16_SFLOAT;
+		case SRC::Float16x3:	return VK_FORMAT_R16G16B16_SFLOAT;
+		case SRC::Float16x4:	return VK_FORMAT_R16G16B16A16_SFLOAT;
 	//---
-		case SRC::Float32:		return VK_FORMAT_R32_SFLOAT; break;
-		case SRC::Float32x2:	return VK_FORMAT_R32G32_SFLOAT; break;
-		case SRC::Float32x3:	return VK_FORMAT_R32G32B32_SFLOAT; break;
-		case SRC::Float32x4:	return VK_FORMAT_R32G32B32A32_SFLOAT; break;
+		case SRC::Float32:		return VK_FORMAT_R32_SFLOAT;
+		case SRC::Float32x2:	return VK_FORMAT_R32G32_SFLOAT;
+		case SRC::Float32x3:	return VK_FORMAT_R32G32B32_SFLOAT;
+		case SRC::Float32x4:	return VK_FORMAT_R32G32B32A32_SFLOAT;
 	//---
 		default:
 			AXE_THROW;

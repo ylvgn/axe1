@@ -5,12 +5,12 @@
 namespace axe {
 
 #define RenderResourceType_ENUM_LIST(E) \
-	E(Unknown, )                        \
-	E(GpuBuffer, )                \
-	E(Texture, )                        \
-	E(Shader, )                         \
-	E(Material, )                       \
-	E(_End, )                           \
+	E(Unknown	,) \
+	E(GpuBuffer	,) \
+	E(Texture	,) \
+	E(Shader	,) \
+	E(Material	,) \
+	E(_End		,) \
 //----
 AXE_ENUM_CLASS(RenderResourceType, u8);
 

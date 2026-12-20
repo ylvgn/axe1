@@ -44,7 +44,7 @@ protected:
 	virtual GpuDevice* onCreateGpuDevice(GpuDevice_CreateDesc& desc) = 0;
 
 	Vector<RenderAdapterInfo, 1> _adapterInfos;
-	Vector<GpuDevice*, 1>	 _devices;
+	Vector<GpuDevice*, 1>		 _devices;
 
 private:
 	bool _multithread : 1;

@@ -55,13 +55,13 @@ AXE_ENUM_CLASS(RenderPrimitiveType, u8)
 AXE_ENUM_CLASS(RenderDepthType, u8)
 
 #define GpuBufferType_ENUM_LIST(E) \
-	E(None		,) \
-	E(Vertex	,) \
-	E(Index		,) \
-	E(Const		,) \
-	E(Structured,) /*Storage Buffer*/ \
-	E(StagingToGpu, ) \
-	E(StagingToCpu, ) \
+	E(None			,) \
+	E(Vertex		,) \
+	E(Index			,) \
+	E(Const			,) \
+	E(Structured	,) /*Storage Buffer*/ \
+	E(StagingToGpu	,) \
+	E(StagingToCpu	,) \
 //----
 AXE_ENUM_CLASS(GpuBufferType, u8)
 
@@ -116,7 +116,7 @@ AXE_ENUM_CLASS(MonitorDisplayMode, u8)
 	E(SNorm16	,)	E(SNorm16x2	,)	E(SNorm16x3	,)	E(SNorm16x4	,) \
 	E(SNorm32	,)	E(SNorm32x2	,)	E(SNorm32x3	,)	E(SNorm32x4	,) \
 	\
-	E(SNorm8Array,)	 E(SNorm8x2Array,)	E(SNorm8x3Array,)	E(SNorm8x4Array,)	\
+	E(SNorm8Array ,) E(SNorm8x2Array ,)	E(SNorm8x3Array ,)	E(SNorm8x4Array ,)	\
 	E(SNorm16Array,) E(SNorm16x2Array,)	E(SNorm16x3Array,)	E(SNorm16x4Array,)	\
 	E(SNorm32Array,) E(SNorm32x2Array,)	E(SNorm32x3Array,)	E(SNorm32x4Array,)	\
 	\

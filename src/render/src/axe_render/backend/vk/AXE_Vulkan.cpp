@@ -543,9 +543,9 @@ void AXE_VkDeviceQueue::submit(Span<::VkSubmitInfo> infos, VkFence fenceToSignal
 	 * no uploading commands to GPU, The GPU reads your command buffer directly from RAM while it's executing.
 	 */
 	auto err = ::vkQueueSubmit(_handle
-									  , static_cast<uint32_t>(infos.size())
-									  , infos.data()
-									  , fenceToSignal);
+							 , static_cast<uint32_t>(infos.size())
+							 , infos.data()
+							 , fenceToSignal);
 	/*
 	* This returns IMMEDIATELY, often before the GPU even starts working!
 	* The GPU will process this command buffer later, so command buffer is on "Pending" state

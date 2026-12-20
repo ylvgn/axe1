@@ -16,7 +16,7 @@ public:
 	
 	GpuBuffer_Vk(GpuDevice& device, const CreateDesc& desc);
 
-	GpuDevice_Vk*				renderDevice();
+	GpuDevice_Vk*			renderDevice();
 	AXE_VmaBuffer&			vmaBuffer()			{ return _buffer; }
 	const AXE_VmaBuffer&	vmaBuffer() const	{ return _buffer; }
 	::VkBuffer				vkBuffer()	const	{ return _buffer.handle(); }
